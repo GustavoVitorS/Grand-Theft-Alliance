@@ -61,7 +61,7 @@ export class UI {
         $('load').onclick = () => this.slots(false);
         $('settings').onclick = () => this.settings();
         $('controls').onclick = () => this.modal(this.t('controls'), this.t('controlsText'));
-        $('credits').onclick = () => this.modal(this.t('credits'), 'Grand Theft Alliance — Chapter I: The Price of Loyalty\nVigu Studio\nOriginal artwork supplied by Gustavo Vitor de Souza.\nVanilla JavaScript / Canvas 2D. v0.4.4 Public Demo.');
+        $('credits').onclick = () => this.modal(this.t('credits'), 'Grand Theft Alliance — Chapter I: The Price of Loyalty\nVigu Studio\nOriginal artwork supplied by Gustavo Vitor de Souza.\nVanilla JavaScript / Canvas 2D. v0.4.5 Public Demo.');
         $('close').onclick = () => this.close();
         $('next').onclick = () => this.nextDialogue();
         $('skip').onclick = () => this.endDialogue();
@@ -176,7 +176,7 @@ export class UI {
 
     settings() {
         const body = this.group(), g = this.game;
-        for (const [k, label, opts] of [['language', 'language', [['pt', 'Português (Brasil)'], ['en', 'English (US)']]], ['quality', 'quality', [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']]], ['fps', 'FPS', [[30, '30'], [60, '60']]], ['volume', 'volume', [[0, '0%'], [.15, '15%'], [.35, '35%'], [.65, '65%'], [1, '100%']]]]) {
+        for (const [k, label, opts] of [['language', 'language', [['pt', 'Português (Brasil)'], ['en', 'English (US)']]], ['quality', 'quality', [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']]], ['fps', 'FPS', [[30, '30'], [60, '60']]], ['volume', 'volume', [[0, '0%'], [.15, '15%'], [.35, '35%'], [.5, '50%'], [.65, '65%'], [.8, '80%'], [1, '100%']]]]) {
             const row = document.createElement('label');
             row.textContent = this.t(label);
             const s = document.createElement('select');

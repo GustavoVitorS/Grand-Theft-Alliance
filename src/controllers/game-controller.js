@@ -1,6 +1,6 @@
 /** Application controller: connects input, simulation, campaign, audio and presentation. */
 import { MobileController } from './mobile-controller.js';
-import { clamp, distance, direction } from '../services/core.js';
+import { clamp, distance, direction, vehicleMotion } from '../services/core.js';
 import { Assets, readJson, asset, UPDATE_ART } from '../services/assets.js';
 import { Input } from './input-controller.js';
 import { Loop } from '../services/game-loop.js';
@@ -455,6 +455,7 @@ class Game {
             current.occupied = false;
             current.traffic = false;
             current.velocity = 0;
+            current.motionSign = 1;
             p.vehicle = null;
             Object.assign(p, exit);
             this.syncParty(true);
@@ -468,6 +469,7 @@ class Game {
             near.occupied = true;
             near.traffic = false;
             near.velocity = 0;
+            near.motionSign = 1;
             p.vehicle = near.id;
             p.x = near.x;
             p.y = near.y;
@@ -921,29 +923,13 @@ class Game {
         p.actionTimer = Math.max(0, (p.actionTimer || 0) - dt);
         const car = this.car;
         if (car) {
-            const powered = car.fuel > 0 && car.hp > 0;
-            let velocity = Math.abs(car.velocity || 0), dx = 0, dy = 0;
-            if (powered && moving && !i.has('Space')) {
-                const desired = Math.atan2(axes.x, -axes.y), delta = Math.atan2(Math.sin(desired - car.angle), Math.cos(desired - car.angle));
-                const nextAngle = car.angle + Math.sign(delta) * Math.min(Math.abs(delta), dt * 7.5);
-                if (!this.world.vehicleBlocked(car.x, car.y, nextAngle, car.type))
-                    car.angle = nextAngle;
-                velocity = Math.min(300, velocity + 220 * dt);
-                if (Math.abs(delta) > .6)
-                    velocity = Math.min(velocity, 90);
-            }
-            else
-                velocity = Math.max(0, velocity - dt * (i.has('Space') ? 650 : 240));
-            if (velocity < .7)
-                velocity = 0;
-            car.velocity = velocity;
-            dx = Math.sin(car.angle) * velocity * dt;
-            dy = -Math.cos(car.angle) * velocity * dt;
+            const { velocity, dx, dy } = vehicleMotion(
+                car, axes, dt, i.has('Space'),
+                angle => !this.world.vehicleBlocked(car.x, car.y, angle, car.type)
+            );
             const next = { x: car.x + dx, y: car.y + dy };
             const otherHit = this.cars.some(o => o !== car && distance(o, next) < 44 && distance(o, next) < distance(o, car));
             const pedestrianHit = this.npcs.some(n => n.hp > 0 && distance(n, next) < 40 && distance(n, next) < distance(n, car));
-            if (pedestrianHit && Math.abs(velocity) > 35)
-                this.vehicleImpact(car, velocity);
             const hit = otherHit || pedestrianHit || this.world.moveVehicle(car, dx, dy);
             if (hit) {
                 if (Math.abs(velocity) > 35) {

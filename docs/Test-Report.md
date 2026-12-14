@@ -1,3 +1,24 @@
+# v0.4.5 regression report
+
+| Scenario | Result |
+|---|---|
+| Original v0.4.4 suite | PASS — 30/30 |
+| Updated Node suite | PASS — 35/35 |
+| Actual game update through DOM shim | PASS — analog movement and braking for car and motorcycle; previous gameplay cases retained |
+| Joystick response | PASS — continuous dead-zone remap, diagonal normalization, partial and full speed |
+| Eight-direction vehicle steering | PASS — car and motorcycle converge to each direction |
+| Obstructed steering | PASS — controlled reverse clearance and subsequent turn in deterministic simulation |
+| Audio graph | PASS — shared bus, compressor, volume clamping and mute |
+| Chromium isolated HTML/CSS controls | PASS — 13 SVG icons/buttons fit without overlapping at 568×320, 640×360, 844×390, 1024×768 and 740×280 |
+| Chromium offline audio sample at 35% | PASS — RMS 0.03281 vs synthetic legacy reference 0.00662 (+13.9 dB), peak 0.154, mute peak 0 |
+| Full game in Chromium | NOT EXECUTED — local file navigation blocked by administrator policy |
+| Physical phone audio, touch and driving | NOT EXECUTED |
+| Full campaign and live GitHub Pages | NOT EXECUTED |
+
+The audio comparison used a controlled three-second synthetic note/effect sample with the old gain coefficients and new mixer. It is not a loudness or clipping guarantee for every simultaneous sound, device, or operating-system setting. The mobile fixture used the actual shipped HTML/CSS but did not run full gameplay. See [mobile-controls-preview.png](mobile-controls-preview.png) for that isolated browser capture.
+
+## Historical v0.4.4 report
+
 # v0.4.4 regression report
 
 ## Current revision

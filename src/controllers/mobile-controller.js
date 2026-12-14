@@ -3,14 +3,15 @@
  * Pointer capture allows independent movement, aim and action fingers.
  */
 
-export function joystickVector(clientX, clientY, rect, deadZone = 0.15) {
+export function joystickVector(clientX, clientY, rect, deadZone = 0.10) {
     const radius = Math.min(rect.width, rect.height) / 2 || 1;
     const x = (clientX - rect.left - rect.width / 2) / radius;
     const y = (clientY - rect.top - rect.height / 2) / radius;
     const magnitude = Math.hypot(x, y);
     if (magnitude <= deadZone)
         return { x: 0, y: 0 };
-    const scale = Math.min(1, magnitude) / magnitude;
+    const strength = Math.min(1, (magnitude - deadZone) / (1 - deadZone));
+    const scale = strength / magnitude;
     return { x: x * scale, y: y * scale };
 }
 

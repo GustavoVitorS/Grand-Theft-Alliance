@@ -232,23 +232,33 @@
         pointer-events: none;
         will-change: transform;
     }
+    /* Compact action cluster, with a dedicated large attack target.
+       Safe-area offsets keep the buttons away from system navigation. */
     .touch-actions, .touch-utility {
         position: absolute;
         display: grid;
-        gap: 4px;
         pointer-events: none;
     }
     .touch-actions {
-        right: max(9px, env(safe-area-inset-right));
-        bottom: max(12px, env(safe-area-inset-bottom));
-        grid-template-columns: repeat(3, minmax(42px, 1fr));
-        width: clamp(136px, 29vw, 204px);
+        --action-size: clamp(42px, 14vh, 64px);
+        --action-gap: clamp(4px, 1vh, 7px);
+        right: max(12px, calc(env(safe-area-inset-right) + 8px));
+        bottom: max(12px, calc(env(safe-area-inset-bottom) + 6px));
+        grid-template-columns: repeat(4, var(--action-size));
+        grid-template-rows: repeat(3, var(--action-size));
+        grid-template-areas:
+            "switch interact vehicle run"
+            "reload brake fire fire"
+            "crouch special fire fire";
+        gap: var(--action-gap);
+        align-items: center;
+        justify-items: center;
     }
     .touch-utility {
-        right: max(9px, env(safe-area-inset-right));
-        top: 84px;
-        grid-template-columns: repeat(4, minmax(35px, 1fr));
-        width: clamp(146px, 29vw, 204px);
+        right: max(12px, calc(env(safe-area-inset-right) + 8px));
+        top: max(76px, calc(env(safe-area-inset-top) + 67px));
+        grid-template-columns: repeat(4, clamp(44px, 10vh, 53px));
+        gap: 5px;
     }
     .touch-controls button {
         min-height: 42px;
@@ -257,34 +267,75 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: 1px;
-        border-radius: 7px;
-        border: 1px solid #8b9b9e;
-        background: #13202cda;
+        gap: 2px;
+        border-radius: 9px;
+        border: 1px solid #9babaeaa;
+        background: #13202ce8;
         color: #f4efe4;
         pointer-events: auto;
         touch-action: none;
         text-align: center;
+        -webkit-tap-highlight-color: transparent;
+        box-shadow: inset 0 0 0 1px #ffffff0d, 0 2px 5px #0005;
     }
-    .touch-controls button span {
-        font-size: 15px;
-        line-height: 1;
-        color: var(--amber);
+    .touch-controls .touch-icon {
+        width: 21px;
+        height: 21px;
+        flex: 0 0 auto;
+        color: #d6e3df;
+        pointer-events: none;
     }
     .touch-controls button small {
-        font-size: 8px;
+        font-size: clamp(7px, 2.1vh, 10px);
         line-height: 1.1;
+        pointer-events: none;
     }
-    .touch-controls button.held, .touch-controls button:active {
+    .touch-actions button {
+        width: var(--action-size);
+        height: var(--action-size);
+        min-height: 0;
+        border-radius: 50%;
+        background: radial-gradient(circle at 40% 30%, #394448eb, #162028ed 72%);
+    }
+    .touch-actions [data-touch-key="KeyT"] { grid-area: switch; }
+    .touch-actions [data-touch-key="KeyF"] { grid-area: interact; }
+    .touch-actions [data-touch-key="KeyE"] { grid-area: vehicle; }
+    .touch-actions [data-touch-key="ShiftLeft"] { grid-area: run; }
+    .touch-actions [data-touch-key="KeyR"] { grid-area: reload; }
+    .touch-actions [data-touch-key="Space"] { grid-area: brake; }
+    .touch-actions [data-touch-key="ControlLeft"] { grid-area: crouch; }
+    .touch-actions [data-touch-key="KeyQ"] { grid-area: special; }
+    .touch-actions [data-touch-key="KeyF"] .touch-icon,
+    .touch-actions [data-touch-key="KeyQ"] .touch-icon,
+    .touch-actions [data-touch-key="ShiftLeft"] .touch-icon {
+        color: #f3d493;
+    }
+    .touch-controls #touch-fire {
+        grid-area: fire;
+        width: calc(var(--action-size) * 1.75);
+        height: calc(var(--action-size) * 1.75);
+        border: 2px solid #e8a260;
+        background: radial-gradient(circle, #553126ed, #251b1af2 78%);
+        box-shadow: 0 0 0 3px #ba723f55, 0 0 14px #ed9c5740;
+    }
+    .touch-controls #touch-fire .touch-icon {
+        width: 34%;
+        height: 34%;
+        color: #ffc18a;
+    }
+    .touch-controls #touch-fire small {
+        font-size: clamp(9px, 2.7vh, 13px);
+        text-transform: uppercase;
+        font-weight: 700;
+    }
+    .touch-controls button.held, .touch-controls button:active,
+    .touch-controls #touch-fire.held, .touch-controls #touch-fire:active {
         background: #b38c4e;
         color: #081015;
     }
-    .touch-controls button.held span {
+    .touch-controls button.held .touch-icon,
+    .touch-controls #touch-fire.held .touch-icon {
         color: #081015;
-    }
-    .touch-controls #touch-fire {
-        border-color: var(--amber);
-        background: #61352de8;
     }
     .touch-training {
         display: none;
@@ -393,12 +444,24 @@
         top: 79px;
     }
     .touch-device .touch-utility {
-        top: 72px;
+        top: max(66px, calc(env(safe-area-inset-top) + 58px));
     }
-    .touch-device .touch-actions button, .touch-device .touch-utility button {
+    .touch-device .touch-utility button {
         min-height: 34px;
     }
-    .touch-device .touch-actions button small, .touch-device .touch-utility button small {
+    .touch-device .touch-utility button small {
         font-size: 7px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 300px) {
+    .touch-device .touch-actions {
+        --action-size: 38px;
+        --action-gap: 3px;
+        bottom: max(6px, env(safe-area-inset-bottom));
+    }
+    .touch-device .touch-actions .touch-icon {
+        width: 17px;
+        height: 17px;
     }
 }

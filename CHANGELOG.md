@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.5 — Audio & Mobile Controls
+
+- Rebalanced procedural music and sound effects on a common mixer with perceptual volume, dynamics compression and a 65% default for new settings. Existing volume preferences remain intact.
+- Added original SVG action icons, round mobile buttons, a larger attack button and safe-area-aware placement.
+- Improved analog joystick dead zone, proportional vehicle speed, faster steering, brake response and reverse clearance for blocked rotations.
+- Preserved assets, six-mission campaign, desktop input and existing saves.
+- Rebuilt offline bundle and added five regression cases. See the test report for device-validation limits.
+
 ## v0.4.4 — MVC & Mobile
 
 - Reorganized canonical source into `models`, `controllers`, `views`, and `services`; added module responsibility comments and readable indentation to HTML, JavaScript, CSS, JSON, and tests.

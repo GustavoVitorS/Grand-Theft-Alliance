@@ -2,7 +2,7 @@
 import { PLACES } from './world.js';
 export const SAVE_VERSION = 4;
 export const DEFAULT_SETTINGS = {
-    language: 'pt', quality: 'medium', fps: 60, volume: .35
+    language: 'pt', quality: 'medium', fps: 60, volume: .65
 };
 export const ITEMS = {
     medkit: {

@@ -121,6 +121,21 @@ test('classic offline bundle boots without fetch, starts game, renders and switc
         g.update(1 / 60);
     assert.ok(car.velocity >= 0, 'arcade speed is non-negative');
     g.input.down.clear();
+    // Exercise the analog joystick in the actual game update path.
+    g.input.down.clear();
+    for (const type of ['compact-a', 'motorcycle-a']) {
+        Object.assign(car, { type, x: 128, y: 1600, angle: 0, velocity: 0, motionSign: 1 });
+        g.input.setTouchAxes(0, -.5);
+        for (let j = 0; j < 60; j++)
+            g.update(1 / 60);
+        assert.ok(car.y < 1500 && car.velocity === 150);
+        g.input.setTouchKey('Space', true);
+        for (let j = 0; j < 25; j++)
+            g.update(1 / 60);
+        assert.equal(car.velocity, 0);
+        g.input.clear();
+    }
+    car.type = 'compact-a';
     // Paired driving, switching and exit share a single vehicle.
     g.syncParty();
     assert.equal(g.partner.vehicle, car.id);

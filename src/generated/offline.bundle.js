@@ -2218,7 +2218,65 @@ const rand = seed => () => {
     return seed / 4294967296;
 };
 
-return {clamp,distance,direction,angle16,rand};
+/**
+ * Arcade steering shared by keyboard and analog touch input.
+ * Turn toward the requested world-space direction; slow down for tight turns.
+ * If rotation is obstructed, allow a controlled reverse along the current axis.
+ * The caller still performs all map, pedestrian and vehicle collision checks.
+ */
+function vehicleMotion(car, axes, dt, braking, canRotate) {
+    const motorcycle = car.type.startsWith('motorcycle');
+    const strength = clamp(Math.hypot(axes.x, axes.y), 0, 1);
+    const powered = car.fuel > 0 && car.hp > 0;
+    let speed = Math.abs(car.velocity || 0);
+    let sign = car.motionSign === -1 ? -1 : 1;
+    let target = 0;
+    const turnRate = motorcycle ? 12 : 10;
+
+    if (powered && !braking && strength > .001) {
+        const desired = Math.atan2(axes.x, -axes.y);
+        const delta = Math.atan2(Math.sin(desired - car.angle), Math.cos(desired - car.angle));
+        const step = clamp(delta, -turnRate * dt, turnRate * dt);
+        let rotated = Math.abs(step) < .00001;
+        // Smaller angular steps help release a vehicle near a corner.
+        for (const fraction of [1, .5, .25]) {
+            if (rotated)
+                break;
+            const angle = car.angle + step * fraction;
+            if (canRotate(angle)) {
+                car.angle = angle;
+                rotated = true;
+            }
+        }
+        const error = Math.atan2(Math.sin(desired - car.angle), Math.cos(desired - car.angle));
+        const alignment = Math.cos(error);
+        if (!rotated && alignment < -.15) {
+            // Back away from the wall rather than repeatedly driving into it.
+            sign = -1;
+            target = 105 * strength * -alignment;
+        }
+        else {
+            sign = 1;
+            target = 300 * strength * Math.max(0, alignment);
+        }
+        if (sign !== (car.motionSign ?? 1))
+            speed = 0;
+    }
+
+    const rate = braking ? 850 : target > speed ? 420 : strength > .001 ? 720 : 340;
+    speed += clamp(target - speed, -rate * dt, rate * dt);
+    if (speed < .7)
+        speed = 0;
+    car.motionSign = sign;
+    car.velocity = speed;
+    return {
+        velocity: speed,
+        dx: Math.sin(car.angle) * speed * dt * sign,
+        dy: -Math.cos(car.angle) * speed * dt * sign
+    };
+}
+
+return {clamp,distance,direction,angle16,rand,vehicleMotion};
 })();
 modules["assets"] = (() => {
 /** Asset catalog, lazy image cache and spritesheet drawing. */
@@ -2569,7 +2627,9 @@ class Audio {
 
     constructor() {
         this.ctx = null;
-        this.volume = .35;
+        this.volume = .65;
+        this.master = null;
+        this.effectsGain = null;
         this.musicEnabled = true;
         this.musicTimer = null;
         this.musicGain = null;
@@ -2580,6 +2640,7 @@ class Audio {
     async start() {
         try {
             this.ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+            this.createMixer();
             await this.ctx.resume();
             this.active = this.ctx.state === 'running';
             return this.active;
@@ -2590,18 +2651,47 @@ class Audio {
         }
     }
 
+    /** Shared output bus: perceptual volume, separate effects and music, peak control. */
+    createMixer() {
+        if (this.master)
+            return;
+        const ctx = this.ctx;
+        this.master = ctx.createGain();
+        this.effectsGain = ctx.createGain();
+        this.effectsGain.gain.value = 1.15;
+        this.effectsGain.connect(this.master);
+        if (ctx.createDynamicsCompressor) {
+            this.compressor = ctx.createDynamicsCompressor();
+            this.compressor.threshold.value = -14;
+            this.compressor.knee.value = 18;
+            this.compressor.ratio.value = 5;
+            this.compressor.attack.value = .003;
+            this.compressor.release.value = .18;
+            this.master.connect(this.compressor);
+            this.compressor.connect(ctx.destination);
+        }
+        else {
+            this.master.connect(ctx.destination);
+        }
+        this.master.gain.value = this.outputLevel();
+    }
+
+    outputLevel() {
+        return 1.6 * Math.sqrt(this.volume);
+    }
+
     setVolume(v) {
-        this.volume = Number(v);
-        if (this.musicGain && this.ctx)
-            this.musicGain.gain.setTargetAtTime(this.volume * .55, this.ctx.currentTime, .06);
-        if (this.rainGain && this.ctx)
-            this.rainGain.gain.setTargetAtTime(this.raining ? this.volume * .24 : 0, this.ctx.currentTime, .2);
+        const value = Number(v);
+        this.volume = Number.isFinite(value) ? Math.max(0, Math.min(1, value)) : .65;
+        if (this.master && this.ctx)
+            this.master.gain.setTargetAtTime(this.outputLevel(), this.ctx.currentTime, .035);
     }
 
     tone(freq = 330, duration = .07, type = 'triangle', vol = .16) {
         if (!this.ctx || this.ctx.state !== 'running' || !this.volume)
             return;
-        this.note(freq, duration, type, vol * this.volume, this.ctx.destination, this.ctx.currentTime);
+        this.createMixer();
+        this.note(freq, duration, type, vol, this.effectsGain, this.ctx.currentTime);
     }
 
     note(freq, duration, type, level, output, t) {
@@ -2611,7 +2701,7 @@ class Audio {
         o.type = type;
         o.frequency.value = freq;
         g.gain.setValueAtTime(.0001, t);
-        g.gain.exponentialRampToValueAtTime(Math.max(.0002, level), t + .035);
+        g.gain.exponentialRampToValueAtTime(Math.max(.0002, level), t + Math.min(.012, duration * .35));
         g.gain.exponentialRampToValueAtTime(.0001, t + duration);
         o.connect(g);
         g.connect(output);
@@ -2633,9 +2723,10 @@ class Audio {
         this.musicMode = mode;
         if (!this.ctx || this.ctx.state !== 'running' || !this.musicEnabled || this.musicTimer)
             return;
+        this.createMixer();
         this.musicGain = this.ctx.createGain();
-        this.musicGain.gain.value = this.volume * .55;
-        this.musicGain.connect(this.ctx.destination);
+        this.musicGain.gain.value = .85;
+        this.musicGain.connect(this.master);
         this.musicStep = 0;
         // Original slow minor-key ambient score; no external recordings.
         const chords = mode === 'game' ? [[55, 82.41, 110, 130.81], [65.41, 98, 130.81, 164.81], [49, 73.42, 98, 146.83], [43.65, 65.41, 110, 130.81]] : [[55, 82.41, 130.81, 164.81], [43.65, 65.41, 110, 130.81], [65.41, 98, 130.81, 196], [49, 73.42, 123.47, 146.83]];
@@ -2645,9 +2736,9 @@ class Audio {
             const t = this.ctx.currentTime + .025;
             const ch = chords[Math.floor(this.musicStep / 4) % chords.length];
             const step = this.musicStep++ % 4;
-            this.note(ch[step] * 2, .85, 'sine', .15, this.musicGain, t);
+            this.note(ch[step] * 4, .85, 'sine', .15, this.musicGain, t);
             if (step === 0) {
-                this.note(ch[0], 2.2, 'triangle', .16, this.musicGain, t);
+                this.note(ch[0] * 2, 2.2, 'triangle', .13, this.musicGain, t);
                 this.note(ch[2], 2.1, 'sine', .09, this.musicGain, t + .08);
             }
         };
@@ -2656,10 +2747,14 @@ class Audio {
     }
 
     setRain(on) {
+        const changed = this.raining !== !!on || !this.rainGain;
         this.raining = !!on;
         if (!this.ctx || this.ctx.state !== 'running' || !this.ctx.createBuffer)
             return;
+        if (!this.rainGain && !on)
+            return;
         if (!this.rainGain) {
+            this.createMixer();
             const length = this.ctx.sampleRate * 3, buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate), samples = buffer.getChannelData(0);
             let v = 0;
             for (let j = 0; j < length; j++) {
@@ -2675,10 +2770,11 @@ class Audio {
             this.rainGain.gain.value = 0;
             source.connect(filter);
             filter.connect(this.rainGain);
-            this.rainGain.connect(this.ctx.destination);
+            this.rainGain.connect(this.master);
             source.start();
         }
-        this.rainGain.gain.setTargetAtTime(on ? this.volume * .24 : 0, this.ctx.currentTime, .3);
+        if (changed)
+            this.rainGain.gain.setTargetAtTime(on ? .13 : 0, this.ctx.currentTime, .3);
     }
 
     stopMenu() {
@@ -3256,7 +3352,7 @@ modules["state"] = (() => {
 const { PLACES } = modules["world"];
 const SAVE_VERSION = 4;
 const DEFAULT_SETTINGS = {
-    language: 'pt', quality: 'medium', fps: 60, volume: .35
+    language: 'pt', quality: 'medium', fps: 60, volume: .65
 };
 const ITEMS = {
     medkit: {
@@ -4036,7 +4132,7 @@ class UI {
         $('load').onclick = () => this.slots(false);
         $('settings').onclick = () => this.settings();
         $('controls').onclick = () => this.modal(this.t('controls'), this.t('controlsText'));
-        $('credits').onclick = () => this.modal(this.t('credits'), 'Grand Theft Alliance — Chapter I: The Price of Loyalty\nVigu Studio\nOriginal artwork supplied by Gustavo Vitor de Souza.\nVanilla JavaScript / Canvas 2D. v0.4.4 Public Demo.');
+        $('credits').onclick = () => this.modal(this.t('credits'), 'Grand Theft Alliance — Chapter I: The Price of Loyalty\nVigu Studio\nOriginal artwork supplied by Gustavo Vitor de Souza.\nVanilla JavaScript / Canvas 2D. v0.4.5 Public Demo.');
         $('close').onclick = () => this.close();
         $('next').onclick = () => this.nextDialogue();
         $('skip').onclick = () => this.endDialogue();
@@ -4151,7 +4247,7 @@ class UI {
 
     settings() {
         const body = this.group(), g = this.game;
-        for (const [k, label, opts] of [['language', 'language', [['pt', 'Português (Brasil)'], ['en', 'English (US)']]], ['quality', 'quality', [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']]], ['fps', 'FPS', [[30, '30'], [60, '60']]], ['volume', 'volume', [[0, '0%'], [.15, '15%'], [.35, '35%'], [.65, '65%'], [1, '100%']]]]) {
+        for (const [k, label, opts] of [['language', 'language', [['pt', 'Português (Brasil)'], ['en', 'English (US)']]], ['quality', 'quality', [['low', 'Low'], ['medium', 'Medium'], ['high', 'High'], ['ultra', 'Ultra']]], ['fps', 'FPS', [[30, '30'], [60, '60']]], ['volume', 'volume', [[0, '0%'], [.15, '15%'], [.35, '35%'], [.5, '50%'], [.65, '65%'], [.8, '80%'], [1, '100%']]]]) {
             const row = document.createElement('label');
             row.textContent = this.t(label);
             const s = document.createElement('select');
@@ -4445,14 +4541,15 @@ modules["mobile-controller"] = (() => {
  * Pointer capture allows independent movement, aim and action fingers.
  */
 
-function joystickVector(clientX, clientY, rect, deadZone = 0.15) {
+function joystickVector(clientX, clientY, rect, deadZone = 0.10) {
     const radius = Math.min(rect.width, rect.height) / 2 || 1;
     const x = (clientX - rect.left - rect.width / 2) / radius;
     const y = (clientY - rect.top - rect.height / 2) / radius;
     const magnitude = Math.hypot(x, y);
     if (magnitude <= deadZone)
         return { x: 0, y: 0 };
-    const scale = Math.min(1, magnitude) / magnitude;
+    const strength = Math.min(1, (magnitude - deadZone) / (1 - deadZone));
+    const scale = strength / magnitude;
     return { x: x * scale, y: y * scale };
 }
 
@@ -4674,7 +4771,7 @@ return {joystickVector,MobileController};
 modules["game-controller"] = (() => {
 /** Application controller: connects input, simulation, campaign, audio and presentation. */
 const { MobileController } = modules["mobile-controller"];
-const { clamp, distance, direction } = modules["core"];
+const { clamp, distance, direction, vehicleMotion } = modules["core"];
 const { Assets, readJson, asset, UPDATE_ART } = modules["assets"];
 const { Input } = modules["input-controller"];
 const { Loop } = modules["game-loop"];
@@ -5129,6 +5226,7 @@ class Game {
             current.occupied = false;
             current.traffic = false;
             current.velocity = 0;
+            current.motionSign = 1;
             p.vehicle = null;
             Object.assign(p, exit);
             this.syncParty(true);
@@ -5142,6 +5240,7 @@ class Game {
             near.occupied = true;
             near.traffic = false;
             near.velocity = 0;
+            near.motionSign = 1;
             p.vehicle = near.id;
             p.x = near.x;
             p.y = near.y;
@@ -5595,29 +5694,13 @@ class Game {
         p.actionTimer = Math.max(0, (p.actionTimer || 0) - dt);
         const car = this.car;
         if (car) {
-            const powered = car.fuel > 0 && car.hp > 0;
-            let velocity = Math.abs(car.velocity || 0), dx = 0, dy = 0;
-            if (powered && moving && !i.has('Space')) {
-                const desired = Math.atan2(axes.x, -axes.y), delta = Math.atan2(Math.sin(desired - car.angle), Math.cos(desired - car.angle));
-                const nextAngle = car.angle + Math.sign(delta) * Math.min(Math.abs(delta), dt * 7.5);
-                if (!this.world.vehicleBlocked(car.x, car.y, nextAngle, car.type))
-                    car.angle = nextAngle;
-                velocity = Math.min(300, velocity + 220 * dt);
-                if (Math.abs(delta) > .6)
-                    velocity = Math.min(velocity, 90);
-            }
-            else
-                velocity = Math.max(0, velocity - dt * (i.has('Space') ? 650 : 240));
-            if (velocity < .7)
-                velocity = 0;
-            car.velocity = velocity;
-            dx = Math.sin(car.angle) * velocity * dt;
-            dy = -Math.cos(car.angle) * velocity * dt;
+            const { velocity, dx, dy } = vehicleMotion(
+                car, axes, dt, i.has('Space'),
+                angle => !this.world.vehicleBlocked(car.x, car.y, angle, car.type)
+            );
             const next = { x: car.x + dx, y: car.y + dy };
             const otherHit = this.cars.some(o => o !== car && distance(o, next) < 44 && distance(o, next) < distance(o, car));
             const pedestrianHit = this.npcs.some(n => n.hp > 0 && distance(n, next) < 40 && distance(n, next) < distance(n, car));
-            if (pedestrianHit && Math.abs(velocity) > 35)
-                this.vehicleImpact(car, velocity);
             const hit = otherHit || pedestrianHit || this.world.moveVehicle(car, dx, dy);
             if (hit) {
                 if (Math.abs(velocity) > 35) {

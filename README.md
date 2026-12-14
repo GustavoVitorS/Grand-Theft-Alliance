@@ -9,7 +9,7 @@
 
 An independent 2D open-world action-adventure game built with native web technologies.
 
-![Version](https://img.shields.io/badge/version-v0.4.4-8b5cf6?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-v0.4.5-8b5cf6?style=for-the-badge)
 ![Status](https://img.shields.io/badge/status-public_demo_candidate-f59e0b?style=for-the-badge)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -51,7 +51,7 @@ Their first jobs pull them deeper into a world of uncertain alliances. As the tr
 
 The unidentified figures on the cover represent mysteries and possibilities for future chapters. They are not additional playable characters in this demo.
 
-## Current version — v0.4.4 Public Demo
+## Current version — v0.4.5 Public Demo
 
 | Area | Included in this build |
 | --- | --- |
@@ -71,7 +71,14 @@ The unidentified figures on the cover represent mysteries and possibilities for 
 | Mobile | Landscape-first interface, multitouch joystick and on-screen action buttons |
 | Architecture | MVC-oriented ES modules, dedicated services and readable source formatting |
 
-### What changed in v0.4.4?
+### What changed in v0.4.5?
+
+- Rebalanced procedural music and sound effects using a shared perceptual-volume mixer and dynamics compression, with a higher default volume of 65%. Existing saved volume choices and mute are preserved.
+- Redesigned mobile action controls into a compact circular cluster, with original SVG icons, bilingual labels and an enlarged attack button.
+- Improved analog joystick response, proportional vehicle speed, steering, braking and reverse clearance when rotation is obstructed.
+- Preserved the campaign, artwork, desktop controls, browser-local saves and community documentation.
+
+### Previous update — v0.4.4
 
 - Reorganized the JavaScript source into models, views, controllers and services.
 - Improved indentation, spacing and subsystem comments in HTML, CSS, JavaScript, JSON and tests.
@@ -243,7 +250,7 @@ Instead of starting over, we kept the working foundation and made incremental up
 | v0.4.1 | Reduced the active demo campaign to six missions and revised combat, vehicles and training. |
 | v0.4.2 | Targeted collision recovery, companion idle behavior, mouse input, seating and indoor weather. |
 | v0.4.3 | Recovered motorcycle passenger sprites and corrected composition. |
-| v0.4.4 | Reorganized the codebase around MVC and added a mobile touch interface. |
+| v0.4.5 | Audio mix, mobile control redesign and analog vehicle steering. |\n| v0.4.4 | Reorganized the codebase around MVC and added a mobile touch interface. |
 
 The historical update briefs are preserved in [`docs/`](docs/). They describe earlier objectives, which are not necessarily all present in the current demo.
 
@@ -324,15 +331,15 @@ See [Architecture](docs/Architecture.md) for more detail.
 
 ## Testing and known limitations
 
-The shipped [v0.4.4 test report](docs/Test-Report.md) records the following:
+The shipped [v0.4.5 test report](docs/Test-Report.md) records the following:
 
 | Verification | Reported result |
 | --- | --- |
-| Node regression suite | 30/30 passed |
+| Node regression suite | 35/35 passed |
 | Touch input through the game update loop | Passed in a DOM-shim environment |
-| Isolated Chromium mobile layout/input fixture | Passed at four emulated landscape resolutions |
+| Isolated Chromium mobile layout/input fixture | Passed at five emulated landscape resolutions (v0.4.5 controls fixture) |
 | Sprite reference resolution | 95/95 |
-| Existing asset preservation | 517/517 |
+| Existing asset preservation | 517/517 |\n| Audio sample at 35% | +13.9 dB RMS compared with a synthetic legacy-mix reference; peak below full scale in that sample |\n| Vehicle steering | Passed analog-speed, eight-direction, braking and blocked-rotation regression scenarios |
 | Full browser campaign | Not executed in the reported environment |
 | Physical Android/iOS gameplay and FPS | Not executed |
 | OS-level automatic landscape lock | Not fully verified |
@@ -408,7 +415,7 @@ Thank you to everyone who plays, reports issues, shares ideas or helps improve t
 
 ## License and rights
 
-The goal is to release the project for community collaboration. However, the supplied v0.4.4 package does not yet contain a selected open-source license. Public repository visibility alone does not grant open-source rights.
+The goal is to release the project for community collaboration. However, the supplied package does not yet contain a selected open-source license. Public repository visibility alone does not grant open-source rights.
 
 The Open Source artwork on the conceptual cover expresses the intended direction, not an official certification or an existing license grant. The maintainer must select and publish appropriate license terms for the code and artwork before representing the project as licensed open source.
 

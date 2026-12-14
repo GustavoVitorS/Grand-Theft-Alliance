@@ -1,3 +1,16 @@
+# v0.4.5 release status
+
+**Release candidate — real-device acceptance still required.**
+
+- 35/35 automated Node tests passed.
+- Isolated Chromium mobile controls verified at five landscape sizes.
+- Offline Web Audio sample demonstrated increased signal level with mute preserved.
+- Full browser gameplay, physical device audio and driving feel have not been certified.
+- The existing save key, missions, game art and desktop controls are preserved.
+- No remote repository changes were made by this update.
+
+## Historical v0.4.4 status
+
 # v0.4.4 release status
 
 **Release candidate — not a fully device-certified release.**
