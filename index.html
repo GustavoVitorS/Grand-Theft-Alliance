@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+        <title>
+            Grand Theft Alliance — Chapter I
+        </title>
+        <link href="assets/images/lot-01/logo.png" rel="icon" type="image/png"/>
+        <link href="src/css/game.css" rel="stylesheet"/>
+        <link href="src/css/mobile.css" rel="stylesheet"/>
+    </head>
+    <body>
+        <main id="app">
+            <canvas aria-label="Blackwater Bay" id="world">
+            </canvas>
+            <section class="screen menu" id="menu">
+                <img alt="" aria-hidden="true" class="menu-art" src="assets/images/lot-01/menu.png"/>
+                <div class="menu-content">
+                    <div class="eyebrow">
+                        VIGU STUDIO / CHAPTER I
+                    </div>
+                    <img alt="Grand Theft Alliance" class="logo" src="assets/images/lot-01/logo.png"/>
+                    <p class="subtitle">
+                        THE PRICE OF LOYALTY
+                    </p>
+                    <nav id="menu-buttons">
+                        <button id="new">
+                            Novo jogo
+                        </button>
+                        <button id="continue">
+                            Continuar
+                        </button>
+                        <button id="load">
+                            Carregar jogo
+                        </button>
+                        <button id="settings">
+                            Configurações
+                        </button>
+                        <button id="controls">
+                            Controles
+                        </button>
+                        <button id="credits">
+                            Créditos
+                        </button>
+                    </nav>
+                    <button aria-pressed="false" class="menu-audio" id="menu-audio">
+                        Ativar som
+                    </button>
+                    <div class="version">
+                        v0.4.4 PUBLIC DEMO / BLACKWATER BAY
+                    </div>
+                </div>
+            </section>
+            <section class="screen loading hidden" id="loading">
+                <img alt="" src="assets/images/lot-01/logo.png"/>
+                <h2 id="loading-text">
+                    Carregando Blackwater Bay...
+                </h2>
+                <progress id="progress" max="100" value="0">
+                </progress>
+            </section>
+            <section class="hidden" id="hud">
+                <div class="hud-top">
+                    <div class="panel player">
+                        <img alt="" id="portrait"/>
+                        <div>
+                            <strong id="player-name">
+                            </strong>
+                            <div class="meter">
+                                <img alt="HP" src="assets/images/lot-08/health.png"/>
+                                <span>
+                                    <i id="hp">
+                                    </i>
+                                </span>
+                                <small id="hp-text">
+                                </small>
+                            </div>
+                            <div class="meter stamina">
+                                <img alt="SP" src="assets/images/lot-08/stamina.png"/>
+                                <span>
+                                    <i id="sp">
+                                    </i>
+                                </span>
+                                <small id="sp-text">
+                                </small>
+                            </div>
+                            <small id="special-status">
+                            </small>
+                            <small id="partner-status">
+                            </small>
+                        </div>
+                    </div>
+                    <div class="panel objective">
+                        <small id="mission-label">
+                        </small>
+                        <strong id="mission-name">
+                        </strong>
+                        <span id="objective-text">
+                        </span>
+                        <small id="objective-detail">
+                        </small>
+                    </div>
+                    <div class="panel stats">
+                        <strong id="cash">
+                        </strong>
+                        <div id="stars">
+                        </div>
+                        <small id="district">
+                        </small>
+                        <div id="equipment">
+                        </div>
+                        <small id="search-status">
+                        </small>
+                    </div>
+                </div>
+                <div class="panel training-hud hidden" id="training-hud">
+                    <strong id="training-phase">
+                    </strong>
+                    <small id="training-reps">
+                    </small>
+                    <div class="training-track">
+                        <i id="training-force">
+                        </i>
+                    </div>
+                    <div class="training-track hidden" id="training-qte">
+                        <b>
+                        </b>
+                        <i id="training-cursor">
+                        </i>
+                    </div>
+                </div>
+                <div class="hint" id="hint">
+                </div>
+                <div class="toast" id="toast" role="status">
+                </div>
+                <div class="hud-bottom">
+                    <div class="panel minimap">
+                        <canvas height="200" id="mini" width="200">
+                        </canvas>
+                        <small id="mini-label">
+                            BLACKWATER BAY
+                        </small>
+                    </div>
+                    <div class="panel shortcuts">
+                        <span>
+                            <kbd>
+                                T
+                            </kbd>
+                            <b id="switch-label">
+                            </b>
+                        </span>
+                        <span>
+                            <kbd>
+                                E
+                            </kbd>
+                            <b id="vehicle-label">
+                            </b>
+                        </span>
+                        <span>
+                            <kbd>
+                                F
+                            </kbd>
+                            <b id="interact-label">
+                            </b>
+                        </span>
+                        <span>
+                            <kbd>
+                                I
+                            </kbd>
+                            <b id="inventory-label">
+                            </b>
+                        </span>
+                        <span>
+                            <kbd>
+                                M
+                            </kbd>
+                            <b id="map-label">
+                            </b>
+                        </span>
+                    </div>
+                    <div class="panel telemetry">
+                        <div id="vehicle-info">
+                        </div>
+                        <small id="fps">
+                        </small>
+                    </div>
+                </div>
+                <div aria-label="Controles por toque" class="touch-controls" id="touch-controls">
+                    <div class="touch-utility">
+                        <button aria-label="Inventário" data-en="Inventory" data-pt="Inventário" data-touch-key="KeyI" type="button">
+                            <span aria-hidden="true">
+                                I
+                            </span>
+                            <small>
+                                Inventário
+                            </small>
+                        </button>
+                        <button aria-label="Mapa" data-en="Map" data-pt="Mapa" data-touch-key="KeyM" type="button">
+                            <span aria-hidden="true">
+                                M
+                            </span>
+                            <small>
+                                Mapa
+                            </small>
+                        </button>
+                        <button aria-label="Missões" data-en="Missions" data-pt="Missões" data-touch-key="Tab" type="button">
+                            <span aria-hidden="true">
+                                ☰
+                            </span>
+                            <small>
+                                Missões
+                            </small>
+                        </button>
+                        <button aria-label="Pausa" data-en="Pause" data-pt="Pausa" data-touch-key="Escape" type="button">
+                            <span aria-hidden="true">
+                                Ⅱ
+                            </span>
+                            <small>
+                                Pausa
+                            </small>
+                        </button>
+                    </div>
+                    <div aria-label="Joystick" class="joystick" id="joystick" role="group">
+                        <div class="joystick-thumb" id="joystick-thumb">
+                        </div>
+                    </div>
+                    <div class="touch-actions">
+                        <button aria-label="Alternar" data-en="Switch" data-pt="Alternar" data-touch-key="KeyT" type="button">
+                            <span aria-hidden="true">
+                                T
+                            </span>
+                            <small>
+                                Alternar
+                            </small>
+                        </button>
+                        <button aria-label="Veículo" data-en="Vehicle" data-pt="Veículo" data-touch-key="KeyE" type="button">
+                            <span aria-hidden="true">
+                                E
+                            </span>
+                            <small>
+                                Veículo
+                            </small>
+                        </button>
+                        <button aria-label="Interagir" data-en="Interact" data-pt="Interagir" data-touch-key="KeyF" type="button">
+                            <span aria-hidden="true">
+                                F
+                            </span>
+                            <small>
+                                Interagir
+                            </small>
+                        </button>
+                        <button aria-label="Recarga" data-en="Reload" data-pt="Recarga" data-touch-key="KeyR" type="button">
+                            <span aria-hidden="true">
+                                R
+                            </span>
+                            <small>
+                                Recarga
+                            </small>
+                        </button>
+                        <button aria-label="Especial" data-en="Special" data-pt="Especial" data-touch-key="KeyQ" type="button">
+                            <span aria-hidden="true">
+                                Q
+                            </span>
+                            <small>
+                                Especial
+                            </small>
+                        </button>
+                        <button aria-label="Correr" data-en="Run" data-pt="Correr" data-touch-key="ShiftLeft" type="button">
+                            <span aria-hidden="true">
+                                ⇧
+                            </span>
+                            <small>
+                                Correr
+                            </small>
+                        </button>
+                        <button aria-label="Agachar" data-en="Crouch" data-pt="Agachar" data-touch-key="ControlLeft" type="button">
+                            <span aria-hidden="true">
+                                C
+                            </span>
+                            <small>
+                                Agachar
+                            </small>
+                        </button>
+                        <button aria-label="Rolar / Frear" data-en="Roll / Brake" data-pt="Rolar / Frear" data-touch-key="Space" type="button">
+                            <span aria-hidden="true">
+                                ␣
+                            </span>
+                            <small>
+                                Rolar / Frear
+                            </small>
+                        </button>
+                        <button aria-label="Atacar" id="touch-fire" type="button">
+                            <span aria-hidden="true">
+                                ◎
+                            </span>
+                            <small>
+                                Atacar
+                            </small>
+                        </button>
+                    </div>
+                    <div class="touch-training">
+                        <button id="touch-mash" type="button">
+                            Força / Espaço
+                        </button>
+                        <button id="touch-qte" type="button">
+                            Confirmar / F
+                        </button>
+                        <button id="touch-cancel" type="button">
+                            Cancelar
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <section class="screen cinematic hidden" id="dialogue">
+                <img alt="" id="scene"/>
+                <div class="dialogue-box">
+                    <img alt="" id="speaker-portrait"/>
+                    <div>
+                        <small id="speaker">
+                        </small>
+                        <p id="line">
+                        </p>
+                        <div class="dialogue-actions">
+                            <button id="skip">
+                                Pular
+                            </button>
+                            <button id="next">
+                                Continuar →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="screen overlay hidden" id="overlay">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h2 id="modal-title">
+                        </h2>
+                        <button aria-label="Close" id="close">
+                            ×
+                        </button>
+                    </div>
+                    <div id="modal-body">
+                    </div>
+                </div>
+            </section>
+        </main>
+        <section aria-label="Modo horizontal" class="orientation-gate hidden" id="orientation-gate">
+            <div aria-hidden="true" class="orientation-phone">
+                ↻
+            </div>
+            <h1 id="orientation-title">
+                Jogue na horizontal
+            </h1>
+            <p id="orientation-message">
+                Gire o celular para jogar com os controles na tela.
+            </p>
+            <button id="orientation-start" type="button">
+                Ativar tela cheia
+            </button>
+        </section>
+        <script src="src/launcher.js">
+        </script>
+    </body>
+</html>

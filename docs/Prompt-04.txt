@@ -1,0 +1,99 @@
+PROMPT 04 — ATUALIZAÇÃO INCREMENTAL DO GRAND THEFT ALLIANCE v0.3.0 PARA v0.4.0
+Vigu Studio | Grand Theft Alliance — Chapter I: The Price of Loyalty
+
+TAREFA
+Execute o desenvolvimento da atualização v0.4.0 usando o ZIP da versão v0.3.0 e os novos assets anexados. Esta é a continuação do projeto existente, não um novo jogo, um redesign geral ou uma solicitação para gerar mais imagens. Entregue uma build executável com as melhorias efetivamente implementadas, não somente um plano, exemplos de código ou recomendações.
+
+ENTRADAS
+1. Grand-Theft-Alliance-Chapter-I-v0.3.0.zip: código-fonte e os 240 assets anteriores; fonte de verdade para a implementação atual.
+2. images-update-v0.4.0.zip (ou ZIPs parciais por prioridade P0/P1/P2/P3): novas imagens, organizadas em images/lot-10 a images/lot-17, com nomes do catálogo. Aceite também lot-10 a lot-17 diretamente na raiz do ZIP e normalize os caminhos.
+3. Este Prompt 04: contém o plano de execução e os critérios de aceite. O catálogo GTA-Prompts-Update-v0.4.0.txt pode acompanhar os ZIPs como referência opcional para conferir cada especificação. Se houver diferenças, inspecione os arquivos reais e documente a decisão; não presuma que as imagens estejam corretas ou completas.
+
+REGRAS DE CONTINUIDADE
+- Trabalhe em uma cópia da v0.3.0. Preserve o código e os 240 assets que funcionam, os seis distritos de Blackwater Bay, a identidade artística, a narrativa, Jacob e Luna como protagonistas e Vincent como personagem narrativo.
+- Preserve HTML5, CSS3, JavaScript puro, Canvas 2D, ES Modules e arquitetura modular/MVC existente. Não introduza engines, frameworks ou dependências obrigatórias de runtime. README e documentação técnica em inglês; interface PT-BR/EN-US.
+- Preserve os controles W/A/S/D, E, F, T, Q, I, M, Espaço, Esc e demais comandos existentes; preserve direção sem deriva, colisões com construções, seguidor, veículos compartilhados, zona de busca, inventário, áudio, salvamento e as 14 missões. Corrija regressões identificadas.
+- Integre os novos arquivos sob assets/images/lot-10 a lot-17. Não apague ou sobrescreva os lotes 01–09; use aliases, manifesto e cópias processadas. Verifique nomes, dimensões, alpha, frames, orientações, âncoras, guias e halos. Diferencie imagens utilizáveis, referências de composição e assets rejeitados. Não use referências de cenário inteiras como tiles ou fachadas como mobiliário interno.
+- Priorize P0 (24 prompts) e depois P1 (21), P2 (14) e P3 (20). Se houver apenas parte das 79 imagens, implemente o que estiver tecnicamente viável com a base existente; não interrompa correções de lógica por falta de imagens. Não declare assets ausentes como integrados. Não force um remaster de Vincent inconsistente entre retratos e cenas. Não invente que referências foram aprovadas.
+- Os elementos de crime e combate são exclusivamente mecânicas fictícias arcade. Preserve a narrativa, sem acrescentar instruções de crimes reais.
+
+FLUXO OBRIGATÓRIO
+Inspecione o ZIP da v0.3.0 e os novos arquivos; registre o baseline; execute a implementação na ordem do plano abaixo; teste e corrija; gere o pacote final. Quando um recurso não puder ser concluído, documente a limitação e preserve a funcionalidade anterior em vez de introduzir um sistema incompleto que impeça jogar.
+
+PLANO DE EXECUÇÃO v0.4.0 — PARA ENVIAR JUNTO COM OS ZIPS
+==============================================================================
+Use o código-fonte do Grand-Theft-Alliance-Chapter-I-v0.3.0.zip como base. Não recomece o jogo. Preserve HTML5/CSS3/JavaScript puro/Canvas 2D, arquitetura modular, os 240 assets existentes, história, 14 missões, dupla de protagonistas, idioma PT-BR/EN-US, README em inglês, execução offline e GitHub Pages. Trabalhe em uma cópia/branch v0.4.0. Não alegue que um recurso está pronto sem verificar.
+
+ETAPA 0 — BASELINE E REGRESSÃO (não depende de novas imagens)
+- Inventariar os arquivos da v0.3.0 e executar os testes existentes; registrar o resultado real, não reaproveitar automaticamente o número de testes da versão anterior. Conferir o ZIP novo e os IDs aprovados.
+- Verificar src/js/world.js (mapa, rotas, colisões, população), src/js/app.js (controle, companheiro, combate, interação), src/js/renderer.js (sprites, overlays, interiores), src/js/ui.js (HUD), src/js/missions.js e data/missions.json (progressão), data/assets.json e data/sprites.json (manifestos). Esses caminhos constam do ZIP v0.3.0 inspecionado.
+- Registrar screenshots de referência se houver navegador funcional; separar problemas de asset de problemas de lógica.
+
+ETAPA 1 — TRÂNSITO E LIMITES (P0: L10-A01–04, A06–11)
+- Substituir a circulação sem destino por grafo de vias/faixas e rotas válidas, com pontos de entrada e saída antes dos limites do mapa. Excluir becos bloqueados e destinos fora da área jogável. Usar retorno legal dentro da geometria fictícia ou reciclagem fora da câmera somente quando não houver ocupantes/jogador por perto.
+- Implementar semáforos por cruzamento: fases verde/amarelo/vermelho, linhas de parada e reserva de cruzamento. Não permitir fases incompatíveis; os veículos esperam distância segura e retomam ao liberar. Os sinais visuais refletem a fase real.
+- Antecipar veículos e pedestres na faixa à frente; desacelerar e parar, não atravessar pedestres. Carros NPCs não devem provocar atropelamentos rotineiros; impacto arcade do jogador pode causar queda/dano e o carro deve reagir fisicamente, sem atravessar o alvo como se não existisse. Permitir liberação após queda; não criar obstáculo permanente invisível.
+- Detectar bloqueios prolongados e recuperar por rota alternativa/manobra segura; não teletransportar carros diante do jogador. Aumentar densidade progressivamente apenas depois da estabilidade (limites por preset e teste de FPS).
+- Cercas, barreiras e as quatro placas de fim de mapa devem coincidir com colisões reais. Nunca usar parede invisível no meio de rua transitável.
+ACEITE: teste de tráfego por pelo menos 10 minutos de simulação, sem filas travadas permanentemente ou veículos NPCs nos limites; cruzamentos com sinais consistentes; parada diante de pedestres; nenhum bloqueio estático no centro da via válida.
+
+ETAPA 2 — ASSETS E LEITURA VISUAL (P0: L14-A01/A02, L15-A01, L11-A01–04/A08)
+- Inspecionar os 20 atlas originais de veículos frame a frame; remover linhas de recorte, halos, pixels isolados e partes de frames vizinhos sem apagar detalhes legítimos; validar 16 orientações, âncoras e dimensões. Usar as novas folhas como referência e substituir só o necessário. Verificar alpha em fundo claro/escuro e comparar veículos parados e em movimento.
+- Extrair árvores sem moldura, solo quadrado ou linhas; ancorar na base do tronco, colisão no tronco/canteiro e copa ordenada por profundidade. Conservar os lotes e a geometria que funcionaram na v0.3.0.
+- Marcadores de mundo em camada posterior às entidades, com flutuação suave, sombra/contorno e texto renderizado pela engine em português/inglês. Tamanho inicial de ícone 40–56 px de tela, rótulo 14–18 px, ajustável à resolução; não confundir com ícones menores do minimapa. Evitar sobreposição e manter missão ativa legível.
+ACEITE: nenhuma borda visível nos recortes aprovados; marcadores legíveis em 1280x720 e ultrawide 2560x1080, sem encobrir o personagem; minimapa mantém objetivos e pontos de interesse.
+
+ETAPA 3 — MOVIMENTO E POLÍCIA (P0: L13-A01–06)
+- Companheiro segue com distância de conforto e histerese entre idle/walk/run; usar direção do deslocamento efetivo, tempo de animação persistente, trilha de navegação e desvio de obstáculos. Não reiniciar o frame a cada atualização ou oscilar entre estados. Preservar troca por T e compartilhamento de veículos.
+- Rolamento: estado de ação com duração inicial 0,45–0,65 s, deslocamento de 45–70 px de mundo como ponto de partida, subdividido por timestep e colisão; sem teletransporte. Sincronizar frames e impedir reativação durante ação/cooldown. Verificar que os valores combinam com a escala real do jogo.
+- Integrar mira/disparo de NPC policial com as novas folhas; preservar a zona de busca e os indicadores, emitir efeito no frame correspondente e aplicar dano virtual pela lógica arcade, com intervalo controlado.
+ACEITE: seguidor sem tremor em parada, curvas e corrida; rolamento contínuo nos oito sentidos e bloqueado por paredes; teste de ação policial e retorno ao estado normal.
+
+ETAPA 4 — VIDA DOS NPCS, DROPS E MOTOS (P1: L13-A07–15)
+- FSM de NPC: idle, walk, panic/flee, fight, hurt, fall, down e remoção. Civis normalmente fogem, rivais podem lutar, polícia segue regras de perseguição. Usar o mesmo visual do NPC em suas transições; não transformar um civil em outro modelo. Se não houver folha específica, usar a reação existente como fallback documentado.
+- NPC derrotado permanece no chão por tempo configurável (ex.: 12–20 s), sem gore; drop único por derrota, com tabela de itens virtual, raridade, coleta explícita, expiração e prevenção de duplicação. Distinguir eventos de NPC civil e rival. Carros reagem ao corpo/queda sem bloqueio permanente.
+- Compor piloto e passageiro nos sprites de moto existentes com âncoras e ordem de camadas por direção; validar ambos protagonistas, troca de controle, entrada e saída. Não desenhar duas motos sobrepostas.
+ACEITE: reação coerente ao ataque, queda completa, corpo visível durante o prazo, drop no máximo uma vez, coleta funcional; duas pessoas na moto sem sprite duplicado ou fora do assento.
+
+ETAPA 5 — INTERIORES E ATIVIDADES (P1: L12-A01–09 e L11-A05–07)
+- Remover o uso de atlas de fachadas dentro das salas. Criar cena interna com piso, paredes, móveis independentes, portas e colisões. Priorizar apartamento de Jacob e Luna; outros interiores podem usar layouts próprios e assets originais.
+- Câmera adequada ao interior, sem grande vazio ao redor; NPCs posicionados de forma coerente e com rotas livres. Usar hotspots e âncoras de interação. Sofá: sentar/levantar. TV: assistir/encerrar, som de ambiente opcional. Exercício: minigame de tempo e repetição com animação de supino, sem instruções de exercício real. Usar cooldown/recompensas limitadas para evitar exploração de economia.
+- Atividades descobertas por ícone ? no mapa, exibir nome e ações após descoberta, persistir estado. Adicionar desafio de memória ou corrida existente como atividade de teste; melhorar etapas de missões com objetivos de gameplay distintos sem alterar a história ou regredir os checkpoints.
+ACEITE: entrar/sair sem travar, ambos protagonistas presentes, sofá/TV/supino funcionam e encerram corretamente, NPCs não atravessam móveis, progresso das atividades é salvo.
+
+ETAPA 6 — STORY REMASTER (P2 e expressões P3)
+- Aprovar L16-A08/A09 antes de usar o novo Vincent; preservar Jacob e Luna sem cicatrizes. Mapear os 12 arquivos story novos para os 12 slots antigos de acordo com a tabela abaixo. Manter os quatro quadros de transição do Lote 09, revisando-os somente se o teste indicar inconsistência.
+- Os oito retratos emocionais de Vincent complementares devem ser aprovados para migração integral da identidade em diálogos. Não declarar remaster completo se faltarem cenas ou retratos; se necessário, manter a identidade anterior na build de hoje e guardar as novas referências para a próxima integração.
+- Atualizar aliases, não apagar os originais; conferir ordem narrativa e legendas PT-BR/EN-US.
+
+MAPEAMENTO DE CENAS (novo ID -> slot anterior)
+L16-A02 -> lot-09/story-01.png
+L16-A10 -> lot-09/story-02.png
+L16-A11 -> lot-09/story-03.png
+L16-A03 -> lot-09/story-04.png
+L16-A04 -> lot-09/story-05.png
+L16-A05 -> lot-09/story-06.png
+L16-A01 -> lot-09/story-07.png
+L16-A12 -> lot-09/story-08.png
+L16-A13 -> lot-09/story-09.png
+L16-A14 -> lot-09/story-10.png
+L16-A06 -> lot-09/story-11.png
+L16-A07 -> lot-09/story-12.png
+
+ETAPA 7 — ACABAMENTO (P3)
+- Complementos de tráfego, vegetação e interiores; overlay policial e referências de composição. Usar sem substituir a geometria funcional. Priorizar os oito retratos se a nova identidade de Vincent já foi aprovada. Não inflar o número de entidades antes de medir desempenho.
+- Música original de menu e gameplay, chuva e volumes: preservar Web Audio, ajustar transições, pause/mute e ativação após gesto. Não usar trilhas comerciais.
+
+ETAPA 8 — TESTES E ENTREGA
+- Rodar npm test se Node estiver disponível (verificar package.json e scripts antes de executar), checar sintaxe de módulos e integridade de caminhos, testar o manifesto e atualizar o bundle offline via tools/build_offline.py. Não confundir simulação DOM com browser real.
+- Testes de regressão: W/A/S/D, condução sem deriva, colisões, T, Q, E, F, I, M, pausa, chuva, áudio, 14 missões, recompensas, inventário, salvar/carregar e compatibilidade de versão. Validar migração de saves ou documentar se novo jogo é necessário.
+- Testar em servidor local na raiz do projeto e em subpasta estilo GitHub Pages, com caminhos relativos. Preservar index.html e .nojekyll na raiz e start.sh. Nenhum servidor exigido dos usuários no deploy.
+- Testar em Chromium/Firefox real quando disponível; registrar screenshots, erros de console e FPS medido. Se ambiente bloquear, declarar quais testes não ocorreram. Não prometer 60 FPS sem medir na máquina alvo.
+- Entregar ZIP Grand-Theft-Alliance-Chapter-I-v0.4.0.zip com código-fonte, imagens integradas, manifesto atualizado, README em inglês, changelog, relatório de testes e lista honesta de pendências. Manter pastas na raiz, sem diretório duplicado. Não declarar lançamento final só porque a build abre.
+
+CRITÉRIO DE ESCOPO PARA HOJE
+Se apenas P0 estiver disponível: entregar correções de tráfego/limites, sprites, HUD, seguidor/rolamento e polícia na primeira build v0.4.0, com pendências de P1/P2/P3 documentadas. A lógica de NPCs e drops pode começar com assets existentes sem criar personagens incorretos. Se P1 chegar, acrescentar interiores, minigames e reações. Se P2/P3 estiverem completos e validados, integrar a revisão narrativa. Não sacrificar qualidade ou regredir sistemas existentes para caber todos os itens na mesma entrega.
+
+
+ENTREGA FINAL
+Forneça o link para o ZIP realmente criado e verificado, Grand-Theft-Alliance-Chapter-I-v0.4.0.zip. Informe os assets recebidos, aprovados, integrados e pendentes, as mudanças implementadas por sistema, os testes efetivamente executados e as limitações. Inclua instruções locais e de publicação no GitHub Pages. Não alegue que o jogo foi publicado ou que funciona em navegador real sem teste correspondente. Se faltar algum arquivo, entregue a melhor build incremental possível e explique o impacto.

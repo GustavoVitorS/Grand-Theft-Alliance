@@ -1,0 +1,1852 @@
+{
+    "jacob-aim": {
+        "path": "assets/runtime/jacob-aim.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 8,
+        "rowCounts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ]
+    },
+    "jacob-crouch": {
+        "path": "assets/runtime/jacob-crouch.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "jacob-death": {
+        "path": "assets/runtime/jacob-death.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            5,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "jacob-dodge": {
+        "path": "assets/runtime/jacob-dodge.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "jacob-enter-car": {
+        "path": "assets/runtime/jacob-enter-car.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "jacob-exit-car": {
+        "path": "assets/runtime/jacob-exit-car.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "jacob-fire": {
+        "path": "assets/runtime/jacob-fire.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 8,
+        "rowCounts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ]
+    },
+    "jacob-hurt": {
+        "path": "assets/runtime/jacob-hurt.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 8,
+        "rowCounts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ]
+    },
+    "jacob-idle": {
+        "path": "assets/runtime/jacob-idle.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 8,
+        "rowCounts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ]
+    },
+    "jacob-kick": {
+        "path": "assets/runtime/jacob-kick.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 7,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "jacob-punch": {
+        "path": "assets/runtime/jacob-punch.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "jacob-reload": {
+        "path": "assets/runtime/jacob-reload.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "jacob-run": {
+        "path": "assets/runtime/jacob-run.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "jacob-walk": {
+        "path": "assets/runtime/jacob-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ],
+        "directionRows": [
+            0,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+        ]
+    },
+    "jacob-special": {
+        "path": "assets/runtime/jacob-special.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "luna-aim": {
+        "path": "assets/runtime/luna-aim.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 8,
+        "rowCounts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ]
+    },
+    "luna-crouch": {
+        "path": "assets/runtime/luna-crouch.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ],
+        "directionRows": [
+            0,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+        ]
+    },
+    "luna-death": {
+        "path": "assets/runtime/luna-death.png",
+        "cols": 5,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5,
+            5
+        ]
+    },
+    "luna-dodge": {
+        "path": "assets/runtime/luna-dodge.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "luna-enter-car": {
+        "path": "assets/runtime/luna-enter-car.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "luna-exit-car": {
+        "path": "assets/runtime/luna-exit-car.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "luna-fire": {
+        "path": "assets/runtime/luna-fire.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 8,
+        "rowCounts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ]
+    },
+    "luna-hurt": {
+        "path": "assets/runtime/luna-hurt.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 8,
+        "rowCounts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ]
+    },
+    "luna-idle": {
+        "path": "assets/runtime/luna-idle.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 8,
+        "rowCounts": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+        ]
+    },
+    "luna-kick": {
+        "path": "assets/runtime/luna-kick.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "luna-punch": {
+        "path": "assets/runtime/luna-punch.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "luna-reload": {
+        "path": "assets/runtime/luna-reload.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 8,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "luna-run": {
+        "path": "assets/runtime/luna-run.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 6,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "luna-special": {
+        "path": "assets/runtime/luna-special.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 5,
+        "rowCounts": [
+            7,
+            7,
+            8,
+            6,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "luna-walk": {
+        "path": "assets/runtime/luna-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "ambulance": {
+        "path": "assets/runtime/ambulance.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 2,
+        "detectedRows": 4
+    },
+    "compact-a": {
+        "path": "assets/runtime/compact-a.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "compact-b": {
+        "path": "assets/runtime/compact-b.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "compact-c": {
+        "path": "assets/runtime/compact-c.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "motorcycle-a": {
+        "path": "assets/runtime/motorcycle-a.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "motorcycle-b": {
+        "path": "assets/runtime/motorcycle-b.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "motorcycle-c": {
+        "path": "assets/runtime/motorcycle-c.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "police-car": {
+        "path": "assets/runtime/police-car.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "sedan-a": {
+        "path": "assets/runtime/sedan-a.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "sedan-b": {
+        "path": "assets/runtime/sedan-b.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 3,
+        "detectedRows": 4
+    },
+    "sedan-c": {
+        "path": "assets/runtime/sedan-c.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 2,
+        "detectedRows": 4
+    },
+    "sports-a": {
+        "path": "assets/runtime/sports-a.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "sports-b": {
+        "path": "assets/runtime/sports-b.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 1,
+        "detectedRows": 4
+    },
+    "sports-c": {
+        "path": "assets/runtime/sports-c.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "suv-a": {
+        "path": "assets/runtime/suv-a.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "suv-b": {
+        "path": "assets/runtime/suv-b.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "taxi": {
+        "path": "assets/runtime/taxi.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "truck": {
+        "path": "assets/runtime/truck.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 1,
+        "detectedRows": 1
+    },
+    "van-a": {
+        "path": "assets/runtime/van-a.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 2,
+        "detectedRows": 4
+    },
+    "van-b": {
+        "path": "assets/runtime/van-b.png",
+        "cols": 4,
+        "rows": 4,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ],
+        "detectedColumns": 4,
+        "detectedRows": 4
+    },
+    "black-union-1-walk": {
+        "path": "assets/runtime/black-union-1-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "black-union-2-walk": {
+        "path": "assets/runtime/black-union-2-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ],
+        "directionRows": [
+            0,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+        ]
+    },
+    "black-union-3-walk": {
+        "path": "assets/runtime/black-union-3-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "black-union-4-walk": {
+        "path": "assets/runtime/black-union-4-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "civil-f-1-walk": {
+        "path": "assets/runtime/civil-f-1-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 7,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "civil-f-2-walk": {
+        "path": "assets/runtime/civil-f-2-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ],
+        "directionRows": [
+            0,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+        ]
+    },
+    "civil-f-3-walk": {
+        "path": "assets/runtime/civil-f-3-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ],
+        "directionRows": [
+            0,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+        ]
+    },
+    "civil-f-4-walk": {
+        "path": "assets/runtime/civil-f-4-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 7,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "civil-f-5-walk": {
+        "path": "assets/runtime/civil-f-5-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 7,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "civil-f-6-walk": {
+        "path": "assets/runtime/civil-f-6-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 1,
+        "detectedRows": 1
+    },
+    "civil-m-1-walk": {
+        "path": "assets/runtime/civil-m-1-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "civil-m-2-walk": {
+        "path": "assets/runtime/civil-m-2-walk.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 4,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ]
+    },
+    "civil-m-3-walk": {
+        "path": "assets/runtime/civil-m-3-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "civil-m-4-walk": {
+        "path": "assets/runtime/civil-m-4-walk.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 6,
+        "detectedRows": 6,
+        "rowCounts": [
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6,
+            6
+        ],
+        "directionRows": [
+            0,
+            7,
+            2,
+            5,
+            4,
+            5,
+            2,
+            7
+        ],
+        "mirrorDirections": [
+            2,
+            5,
+            7
+        ]
+    },
+    "civil-m-5-walk": {
+        "path": "assets/runtime/civil-m-5-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "civil-m-6-walk": {
+        "path": "assets/runtime/civil-m-6-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ],
+        "directionRows": [
+            0,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+        ]
+    },
+    "doctor-walk": {
+        "path": "assets/runtime/doctor-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "guard-1-walk": {
+        "path": "assets/runtime/guard-1-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 3,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ],
+        "directionRows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            1
+        ],
+        "mirrorDirections": [
+            5,
+            6,
+            7
+        ]
+    },
+    "guard-2-walk": {
+        "path": "assets/runtime/guard-2-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 5,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "merchant-a-walk": {
+        "path": "assets/runtime/merchant-a-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ],
+        "directionRows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            1
+        ],
+        "mirrorDirections": [
+            5,
+            6,
+            7
+        ]
+    },
+    "merchant-b-walk": {
+        "path": "assets/runtime/merchant-b-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ],
+        "directionRows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            1
+        ],
+        "mirrorDirections": [
+            5,
+            6,
+            7
+        ]
+    },
+    "nurse-a-walk": {
+        "path": "assets/runtime/nurse-a-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ],
+        "directionRows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            1
+        ],
+        "mirrorDirections": [
+            5,
+            6,
+            7
+        ]
+    },
+    "nurse-b-walk": {
+        "path": "assets/runtime/nurse-b-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 1,
+        "detectedRows": 1
+    },
+    "police-1-walk": {
+        "path": "assets/runtime/police-1-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 4,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ],
+        "directionRows": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            3,
+            2,
+            1
+        ],
+        "mirrorDirections": [
+            5,
+            6,
+            7
+        ]
+    },
+    "police-2-walk": {
+        "path": "assets/runtime/police-2-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 6,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "police-3-walk": {
+        "path": "assets/runtime/police-3-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "rival-1-walk": {
+        "path": "assets/runtime/rival-1-walk.png",
+        "cols": 7,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 7,
+        "detectedRows": 8,
+        "rowCounts": [
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7,
+            7
+        ]
+    },
+    "rival-2-walk": {
+        "path": "assets/runtime/rival-2-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 6,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ],
+        "directionRows": [
+            0,
+            7,
+            6,
+            5,
+            4,
+            3,
+            2,
+            1
+        ]
+    },
+    "rival-3-walk": {
+        "path": "assets/runtime/rival-3-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "rival-4-walk": {
+        "path": "assets/runtime/rival-4-walk.png",
+        "cols": 8,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ],
+        "detectedColumns": 8,
+        "detectedRows": 8,
+        "rowCounts": [
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8,
+            8
+        ]
+    },
+    "police-1-fire": {
+        "path": "assets/runtime/police-1-fire.png",
+        "cols": 3,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ]
+    },
+    "police-1-aim": {
+        "path": "assets/runtime/v04-police-aim-idle.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ]
+    },
+    "jacob-rider": {
+        "path": "assets/runtime/v04-motorcycle-rider-jacob.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 128,
+        "anchor": [
+            64,
+            88
+        ]
+    },
+    "jacob-sit": {
+        "path": "assets/runtime/v041-jacob-sofa-sit-body-only.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ]
+    },
+    "luna-rider": {
+        "path": "assets/runtime/v04-motorcycle-rider-luna.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 128,
+        "anchor": [
+            64,
+            88
+        ]
+    },
+    "luna-sit": {
+        "path": "assets/runtime/v041-luna-sofa-sit-body-only.png",
+        "cols": 6,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ]
+    },
+    "jacob-rifle-aim": {
+        "path": "assets/runtime/v041-jacob-rifle-aim.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ]
+    },
+    "jacob-rifle-fire": {
+        "path": "assets/runtime/v041-jacob-rifle-fire.png",
+        "cols": 5,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ]
+    },
+    "luna-rifle-aim": {
+        "path": "assets/runtime/v041-luna-rifle-aim.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ]
+    },
+    "luna-rifle-fire": {
+        "path": "assets/runtime/v041-luna-rifle-fire-consistent.png",
+        "cols": 5,
+        "rows": 8,
+        "cell": 96,
+        "anchor": [
+            48,
+            88
+        ]
+    },
+    "npc-motorcycle-rider": {
+        "path": "assets/runtime/v041-npc-motorcycle-rider.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 128,
+        "anchor": [
+            64,
+            82
+        ]
+    },
+    "jacob-bench": {
+        "path": "assets/runtime/v041-jacob-bench.png",
+        "cols": 6,
+        "rows": 1,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ]
+    },
+    "luna-bench": {
+        "path": "assets/runtime/v041-luna-bench.png",
+        "cols": 6,
+        "rows": 1,
+        "cell": 128,
+        "anchor": [
+            64,
+            64
+        ]
+    },
+    "jacob-passenger": {
+        "path": "assets/runtime/v043-jacob-passenger.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 128,
+        "anchor": [
+            64,
+            82
+        ]
+    },
+    "luna-passenger": {
+        "path": "assets/runtime/v043-luna-passenger.png",
+        "cols": 4,
+        "rows": 8,
+        "cell": 128,
+        "anchor": [
+            64,
+            82
+        ]
+    }
+}

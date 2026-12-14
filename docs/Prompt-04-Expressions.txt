@@ -1,0 +1,315 @@
+GRAND THEFT ALLIANCE — CHAPTER I: THE PRICE OF LOYALTY
+Vigu Studio | v0.4.0 | Complemento do Lote 16
+16 PROMPTS INDEPENDENTES — RETRATOS DE REAÇÕES DE JACOB E LUNA
+
+Produção: L16-A23 a L16-A38, após L16-A22 (Vincent exhausted).
+Oito expressões por personagem, correspondentes aos arquivos de reações da versão anterior mostrados no print. As novas IDs são propostas para continuar o lote sem sobrescrever os assets já produzidos.
+
+COMO USAR
+1. Anexe um retrato do personagem que tenha o design remasterizado desejado. Se não houver retrato neutro remasterizado, use como referência de identidade a cutscene story-remaster-jacob-finds-documents.png (L16-A14), indicada como padrão visual pelo usuário, e o retrato neutro anterior apenas para enquadramento. Um retrato remasterizado aprovado do mesmo personagem é preferível para as próximas gerações.
+2. Copie um bloco completo por geração. Gere primeiro Jacob A23–A30, depois Luna A31–A38. Não gere os dois juntos.
+3. Mantenha a mesma imagem-base por personagem durante o lote; não use a última expressão como única referência para a próxima.
+4. Salve com o nome indicado. O alvo é PNG RGBA 512x512 com canal alpha real; dimensões e transparência precisam ser verificadas após a geração.
+5. Na integração, associe cada nova expressão à expressão correspondente da v0.3.0 via manifesto, preservando os nomes/chaves antigas usados no código e mantendo os arquivos originais como fallback até a validação. Não substituir sprites de gameplay, retratos neutros ou cutscenes por estes assets.
+
+L16-A23 — jacob-angry-remaster
+
+Arquivo final: assets/images/lot-16/jacob-angry-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A23: Retrato de busto de Jacob Carter, expressão de raiva contida. Homem adulto de 29 anos, cabelo ruivo volumoso e ondulado, barba curta ruiva, olhos verdes, rosto angular tendendo ao quadrado, jaqueta verde militar sobre camiseta preta. Sem cicatriz. Preserve as feições exatas de Jacob na referência, sem aproximá-lo visualmente de Vincent.
+
+Expressão: Sobrancelhas contraídas e baixas, olhar firme e intenso, mandíbula levemente tensionada, lábios pressionados. Sem grito ou gesto de ataque.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A24 — jacob-determined-remaster
+
+Arquivo final: assets/images/lot-16/jacob-determined-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A24: Retrato de busto de Jacob Carter, expressão de determinação. Homem adulto de 29 anos, cabelo ruivo volumoso e ondulado, barba curta ruiva, olhos verdes, rosto angular tendendo ao quadrado, jaqueta verde militar sobre camiseta preta. Sem cicatriz. Preserve as feições exatas de Jacob na referência, sem aproximá-lo visualmente de Vincent.
+
+Expressão: Olhar focado e firme, sobrancelhas discretamente contraídas, lábios fechados e expressão resoluta. Diferenciar da raiva: transmitir controle e convicção.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A25 — jacob-exhausted-remaster
+
+Arquivo final: assets/images/lot-16/jacob-exhausted-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A25: Retrato de busto de Jacob Carter, expressão de exaustão. Homem adulto de 29 anos, cabelo ruivo volumoso e ondulado, barba curta ruiva, olhos verdes, rosto angular tendendo ao quadrado, jaqueta verde militar sobre camiseta preta. Sem cicatriz. Preserve as feições exatas de Jacob na referência, sem aproximá-lo visualmente de Vincent.
+
+Expressão: Pálpebras pesadas, olhar cansado, sobrancelhas relaxadas, boca discretamente entreaberta e sinais sutis de fadiga sob os olhos. Sem mão na testa, suor exagerado ou mudança de postura.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A26 — jacob-sad-remaster
+
+Arquivo final: assets/images/lot-16/jacob-sad-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A26: Retrato de busto de Jacob Carter, expressão de tristeza. Homem adulto de 29 anos, cabelo ruivo volumoso e ondulado, barba curta ruiva, olhos verdes, rosto angular tendendo ao quadrado, jaqueta verde militar sobre camiseta preta. Sem cicatriz. Preserve as feições exatas de Jacob na referência, sem aproximá-lo visualmente de Vincent.
+
+Expressão: Extremidades internas das sobrancelhas ligeiramente elevadas, olhar abatido, cantos da boca discretamente voltados para baixo. Tristeza contida, sem lágrimas exageradas.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A27 — jacob-smiling-remaster
+
+Arquivo final: assets/images/lot-16/jacob-smiling-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A27: Retrato de busto de Jacob Carter, expressão de sorriso discreto. Homem adulto de 29 anos, cabelo ruivo volumoso e ondulado, barba curta ruiva, olhos verdes, rosto angular tendendo ao quadrado, jaqueta verde militar sobre camiseta preta. Sem cicatriz. Preserve as feições exatas de Jacob na referência, sem aproximá-lo visualmente de Vincent.
+
+Expressão: Sorriso natural e contido, cantos dos lábios levemente elevados, olhar mais suave, sobrancelhas relaxadas. Sem gargalhada, dentes exagerados ou caricatura.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A28 — jacob-surprised-remaster
+
+Arquivo final: assets/images/lot-16/jacob-surprised-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A28: Retrato de busto de Jacob Carter, expressão de surpresa. Homem adulto de 29 anos, cabelo ruivo volumoso e ondulado, barba curta ruiva, olhos verdes, rosto angular tendendo ao quadrado, jaqueta verde militar sobre camiseta preta. Sem cicatriz. Preserve as feições exatas de Jacob na referência, sem aproximá-lo visualmente de Vincent.
+
+Expressão: Olhos moderadamente abertos, sobrancelhas elevadas, boca levemente entreaberta, reação humana e natural. Sem símbolos de surpresa, gotas, raios ou elementos gráficos externos.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A29 — jacob-suspicious-remaster
+
+Arquivo final: assets/images/lot-16/jacob-suspicious-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A29: Retrato de busto de Jacob Carter, expressão de desconfiança. Homem adulto de 29 anos, cabelo ruivo volumoso e ondulado, barba curta ruiva, olhos verdes, rosto angular tendendo ao quadrado, jaqueta verde militar sobre camiseta preta. Sem cicatriz. Preserve as feições exatas de Jacob na referência, sem aproximá-lo visualmente de Vincent.
+
+Expressão: Olhar lateral sutil apenas pelo movimento dos olhos, pálpebras discretamente estreitadas, uma sobrancelha ligeiramente elevada e lábios fechados. Sem girar a cabeça.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A30 — jacob-worried-remaster
+
+Arquivo final: assets/images/lot-16/jacob-worried-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A30: Retrato de busto de Jacob Carter, expressão de preocupação. Homem adulto de 29 anos, cabelo ruivo volumoso e ondulado, barba curta ruiva, olhos verdes, rosto angular tendendo ao quadrado, jaqueta verde militar sobre camiseta preta. Sem cicatriz. Preserve as feições exatas de Jacob na referência, sem aproximá-lo visualmente de Vincent.
+
+Expressão: Sobrancelhas levemente elevadas no centro e contraídas, olhar apreensivo, lábios suavemente tensionados ou pouco entreabertos. Diferenciar de surpresa e tristeza; transmitir inquietação contida.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A31 — luna-angry-remaster
+
+Arquivo final: assets/images/lot-16/luna-angry-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A31: Retrato de busto de Luna Park, expressão de raiva contida. Mulher asiática adulta de 27 anos, cabelo preto longo preso em rabo de cavalo alto, mechas frontais conforme a referência, olhos castanhos conforme a referência visual, rosto e proporções adultos, jaqueta preta sobre camiseta branca. Sem cicatriz. Preserve as feições exatas de Luna na referência, sem alterar sua identidade.
+
+Expressão: Sobrancelhas contraídas e baixas, olhar firme e intenso, mandíbula levemente tensionada, lábios pressionados. Sem grito ou gesto de ataque.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A32 — luna-determined-remaster
+
+Arquivo final: assets/images/lot-16/luna-determined-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A32: Retrato de busto de Luna Park, expressão de determinação. Mulher asiática adulta de 27 anos, cabelo preto longo preso em rabo de cavalo alto, mechas frontais conforme a referência, olhos castanhos conforme a referência visual, rosto e proporções adultos, jaqueta preta sobre camiseta branca. Sem cicatriz. Preserve as feições exatas de Luna na referência, sem alterar sua identidade.
+
+Expressão: Olhar focado e firme, sobrancelhas discretamente contraídas, lábios fechados e expressão resoluta. Diferenciar da raiva: transmitir controle e convicção.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A33 — luna-exhausted-remaster
+
+Arquivo final: assets/images/lot-16/luna-exhausted-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A33: Retrato de busto de Luna Park, expressão de exaustão. Mulher asiática adulta de 27 anos, cabelo preto longo preso em rabo de cavalo alto, mechas frontais conforme a referência, olhos castanhos conforme a referência visual, rosto e proporções adultos, jaqueta preta sobre camiseta branca. Sem cicatriz. Preserve as feições exatas de Luna na referência, sem alterar sua identidade.
+
+Expressão: Pálpebras pesadas, olhar cansado, sobrancelhas relaxadas, boca discretamente entreaberta e sinais sutis de fadiga sob os olhos. Sem mão na testa, suor exagerado ou mudança de postura.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A34 — luna-sad-remaster
+
+Arquivo final: assets/images/lot-16/luna-sad-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A34: Retrato de busto de Luna Park, expressão de tristeza. Mulher asiática adulta de 27 anos, cabelo preto longo preso em rabo de cavalo alto, mechas frontais conforme a referência, olhos castanhos conforme a referência visual, rosto e proporções adultos, jaqueta preta sobre camiseta branca. Sem cicatriz. Preserve as feições exatas de Luna na referência, sem alterar sua identidade.
+
+Expressão: Extremidades internas das sobrancelhas ligeiramente elevadas, olhar abatido, cantos da boca discretamente voltados para baixo. Tristeza contida, sem lágrimas exageradas.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A35 — luna-smiling-remaster
+
+Arquivo final: assets/images/lot-16/luna-smiling-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A35: Retrato de busto de Luna Park, expressão de sorriso discreto. Mulher asiática adulta de 27 anos, cabelo preto longo preso em rabo de cavalo alto, mechas frontais conforme a referência, olhos castanhos conforme a referência visual, rosto e proporções adultos, jaqueta preta sobre camiseta branca. Sem cicatriz. Preserve as feições exatas de Luna na referência, sem alterar sua identidade.
+
+Expressão: Sorriso natural e contido, cantos dos lábios levemente elevados, olhar mais suave, sobrancelhas relaxadas. Sem gargalhada, dentes exagerados ou caricatura.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A36 — luna-surprised-remaster
+
+Arquivo final: assets/images/lot-16/luna-surprised-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A36: Retrato de busto de Luna Park, expressão de surpresa. Mulher asiática adulta de 27 anos, cabelo preto longo preso em rabo de cavalo alto, mechas frontais conforme a referência, olhos castanhos conforme a referência visual, rosto e proporções adultos, jaqueta preta sobre camiseta branca. Sem cicatriz. Preserve as feições exatas de Luna na referência, sem alterar sua identidade.
+
+Expressão: Olhos moderadamente abertos, sobrancelhas elevadas, boca levemente entreaberta, reação humana e natural. Sem símbolos de surpresa, gotas, raios ou elementos gráficos externos.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A37 — luna-suspicious-remaster
+
+Arquivo final: assets/images/lot-16/luna-suspicious-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A37: Retrato de busto de Luna Park, expressão de desconfiança. Mulher asiática adulta de 27 anos, cabelo preto longo preso em rabo de cavalo alto, mechas frontais conforme a referência, olhos castanhos conforme a referência visual, rosto e proporções adultos, jaqueta preta sobre camiseta branca. Sem cicatriz. Preserve as feições exatas de Luna na referência, sem alterar sua identidade.
+
+Expressão: Olhar lateral sutil apenas pelo movimento dos olhos, pálpebras discretamente estreitadas, uma sobrancelha ligeiramente elevada e lábios fechados. Sem girar a cabeça.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.
+
+============================================================================
+
+L16-A38 — luna-worried-remaster
+
+Arquivo final: assets/images/lot-16/luna-worried-remaster.png
+
+@Criar imagem
+Grand Theft Alliance — Chapter I: The Price of Loyalty, Vigu Studio. Retrato de diálogo remasterizado para a v0.4.0, com ilustração narrativa cinematográfica original, estilo graphic novel semi-realista estilizado, contornos precisos, sombreamento rico e nítido, iluminação quente e dramática coerente com as cutscenes remasterizadas e os retratos de Vincent do Lote 16. Não usar pixel art de gameplay neste retrato, não transformar em fotografia ou caricatura. Sem logotipos, marcas-d’água, textos ou borrões.
+
+Asset L16-A38: Retrato de busto de Luna Park, expressão de preocupação. Mulher asiática adulta de 27 anos, cabelo preto longo preso em rabo de cavalo alto, mechas frontais conforme a referência, olhos castanhos conforme a referência visual, rosto e proporções adultos, jaqueta preta sobre camiseta branca. Sem cicatriz. Preserve as feições exatas de Luna na referência, sem alterar sua identidade.
+
+Expressão: Sobrancelhas levemente elevadas no centro e contraídas, olhar apreensivo, lábios suavemente tensionados ou pouco entreabertos. Diferenciar de surpresa e tristeza; transmitir inquietação contida.
+
+Use como referência direta o retrato remasterizado do MESMO personagem anexado, quando disponível. Se estiver disponível apenas a cutscene L16-A14 (story-remaster-jacob-finds-documents.png), use-a para identidade e estilo; use o retrato neutro do próprio personagem como referência de enquadramento quando disponível. Não afirme que uma referência ausente foi aprovada. Os retratos de Vincent servem somente como referência de acabamento visual, nunca de rosto, pose específica ou roupa.
+
+Preserve rigorosamente rosto, formato da mandíbula, nariz, cabelo, cor dos olhos, barba quando aplicável, roupas, orientação da cabeça, enquadramento do busto, escala, posição dos ombros e direção da iluminação da imagem-base. Altere apenas a expressão facial; não adicionar mãos, braços levantados, acessórios, cicatrizes, sangue, ferimentos, símbolos ou efeitos. Um único personagem por imagem, sem fundo, sem cenário, sem borda ou halo externo. Recorte limpo e alinhamento consistente com as outras expressões do mesmo personagem.
+
+Especificação: PNG transparente (RGBA, alpha real), alvo 512x512, proporção 1:1. Não desenhar fundo preto, cinza, branco, quadriculado ou degradê. Gere somente o asset solicitado. Dimensões são alvo de pós-processamento, não garantia do gerador.

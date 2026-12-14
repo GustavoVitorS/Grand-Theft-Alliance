@@ -1,0 +1,207 @@
+{
+    "intro": [
+        {
+            "image": "story-01",
+            "person": "jacob",
+            "emotion": "determined",
+            "pt": "Eu acreditava que servir era fazer o certo.",
+            "en": "I believed that serving meant doing the right thing."
+        },
+        {
+            "image": "story-02",
+            "person": "jacob",
+            "emotion": "sad",
+            "pt": "Denunciei a corrupção. Perdi a carreira.",
+            "en": "I reported corruption. I lost my career."
+        },
+        {
+            "image": "story-03",
+            "person": "luna",
+            "emotion": "angry",
+            "pt": "Não podia abandonar aquele paciente.",
+            "en": "I could not abandon that patient."
+        },
+        {
+            "image": "story-04",
+            "person": "luna",
+            "emotion": "sad",
+            "pt": "Tiraram minha licença.",
+            "en": "They took away my license."
+        },
+        {
+            "image": "story-05",
+            "person": "jacob",
+            "emotion": "worried",
+            "pt": "As contas não esperam. Precisamos encontrar uma saída.",
+            "en": "The bills will not wait. We need a way out."
+        },
+        {
+            "image": "story-06",
+            "person": "vincent",
+            "emotion": "smiling",
+            "pt": "Velhos amigos. Tenho algo para vocês.",
+            "en": "Old friends. I have something for you."
+        }
+    ],
+    "missions": [
+        {
+            "id": 1,
+            "title": "Grand Theft",
+            "reward": 350,
+            "side": false,
+            "steps": [
+                {
+                    "place": "apartment",
+                    "type": "vehicle",
+                    "pt": "Entre no carro indicado [E]",
+                    "en": "Enter the marked car [E]",
+                    "vehicle": "starter"
+                }
+            ],
+            "scenes": [
+                {
+                    "image": "story-06",
+                    "person": "vincent",
+                    "emotion": "smiling",
+                    "pt": "Jacob, tenho uma oportunidade. Pode ser a nossa saída.",
+                    "en": "Jacob, I have an opportunity. It could be our way out."
+                },
+                {
+                    "image": "story-07",
+                    "person": "luna",
+                    "emotion": "suspicious",
+                    "pt": "Nada é de graça. Quero saber com quem estamos lidando.",
+                    "en": "Nothing is free. I want to know who we are dealing with."
+                }
+            ]
+        },
+        {
+            "id": 2,
+            "title": "The Delivery",
+            "reward": 420,
+            "side": false,
+            "steps": [
+                {
+                    "place": "garage",
+                    "type": "drive",
+                    "pt": "Entregue o carro na garagem",
+                    "en": "Deliver the car to the garage",
+                    "vehicle": "starter"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": 3,
+            "title": "Hostile Territory",
+            "reward": 600,
+            "side": false,
+            "steps": [
+                {
+                    "place": "south",
+                    "type": "combat",
+                    "pt": "Derrote os três rivais",
+                    "en": "Defeat the three rivals",
+                    "count": 3
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": 4,
+            "title": "The Package",
+            "reward": 750,
+            "side": false,
+            "steps": [
+                {
+                    "place": "harbor",
+                    "type": "collect",
+                    "pt": "Recolha o pacote [F]",
+                    "en": "Collect the package [F]",
+                    "item": "mission-package"
+                }
+            ],
+            "scenes": [
+                {
+                    "image": "story-08",
+                    "person": "jacob",
+                    "emotion": "worried",
+                    "pt": "Esta entrega não parece um trabalho comum.",
+                    "en": "This delivery does not look like ordinary work."
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "title": "Last Delivery",
+            "reward": 850,
+            "side": false,
+            "steps": [
+                {
+                    "place": "union",
+                    "type": "deliver",
+                    "pt": "Entregue o pacote [F]",
+                    "en": "Deliver the package [F]",
+                    "item": "mission-package"
+                }
+            ],
+            "scenes": []
+        },
+        {
+            "id": 6,
+            "title": "The Price of Loyalty",
+            "reward": 2000,
+            "side": false,
+            "steps": [
+                {
+                    "place": "bank",
+                    "type": "interact",
+                    "pt": "Encontre o contato no banco [F]",
+                    "en": "Meet the contact at the bank [F]"
+                },
+                {
+                    "place": "bank",
+                    "type": "combat",
+                    "pt": "Emboscada! Sobreviva ao confronto",
+                    "en": "Ambush! Survive the encounter",
+                    "count": 3
+                },
+                {
+                    "place": "bank",
+                    "type": "escape",
+                    "pt": "Fuja da zona de busca",
+                    "en": "Escape the search zone"
+                },
+                {
+                    "place": "apartment",
+                    "type": "interact",
+                    "pt": "Volte ao apartamento [F]",
+                    "en": "Return to the apartment [F]"
+                }
+            ],
+            "scenes": [
+                {
+                    "image": "story-12",
+                    "person": "jacob",
+                    "emotion": "surprised",
+                    "pt": "Vincent... o que você fez?",
+                    "en": "Vincent... what have you done?"
+                },
+                {
+                    "image": "transition-ending",
+                    "person": "luna",
+                    "emotion": "worried",
+                    "pt": "O preço da lealdade ainda não foi pago.",
+                    "en": "The price of loyalty has yet to be paid."
+                },
+                {
+                    "image": "transition-ending",
+                    "person": "jacob",
+                    "emotion": "determined",
+                    "pt": "TO BE CONTINUED...",
+                    "en": "TO BE CONTINUED..."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,143 @@
+VIGU STUDIO — v0.4.0 TEST REPORT
+
+Baseline v0.3.0: 15/15 passed.
+Updated build: 20/20 passed.
+Traffic: 600 seconds at 0.1s steps; maximum stall 15.2s; no invalid traffic geometry; separate pedestrian and incompatible-signal tests passed.
+All JS files passed node --check. Original assets: 321/321 CRCs unchanged.
+Browser attempted using installed Chromium through Playwright on a local HTTP subpath and file://; both blocked by ERR_BLOCKED_BY_ADMINISTRATOR. No real-browser screenshots, FPS, audio or full playthrough results available.
+
+
+> grand-theft-alliance-chapter-i@0.4.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: world has 8192x8192 bounds, six districts and connected road grid
+ok 1 - world has 8192x8192 bounds, six districts and connected road grid
+  ---
+  duration_ms: 6.290347
+  type: 'test'
+  ...
+# Subtest: collision and movement
+ok 2 - collision and movement
+  ---
+  duration_ms: 0.986628
+  type: 'test'
+  ...
+# Subtest: eight direction mapping and vehicle orientations
+ok 3 - eight direction mapping and vehicle orientations
+  ---
+  duration_ms: 1.262602
+  type: 'test'
+  ...
+# Subtest: 14 mission definitions and sequential progression
+ok 4 - 14 mission definitions and sequential progression
+  ---
+  duration_ms: 2.521778
+  type: 'test'
+  ...
+# Subtest: mission rejects wrong protagonist and out-of-range interaction
+ok 5 - mission rejects wrong protagonist and out-of-range interaction
+  ---
+  duration_ms: 2.096976
+  type: 'test'
+  ...
+# Subtest: independent protagonists and save/load round trip
+ok 6 - independent protagonists and save/load round trip
+  ---
+  duration_ms: 1.012597
+  type: 'test'
+  ...
+# Subtest: all original and update PNG copies and runtime sprite sheets exist
+ok 7 - all original and update PNG copies and runtime sprite sheets exist
+  ---
+  duration_ms: 8.840474
+  type: 'test'
+  ...
+# Subtest: vehicle swept collision blocks plots from all four sides, without tunneling
+ok 8 - vehicle swept collision blocks plots from all four sides, without tunneling
+  ---
+  duration_ms: 3.600907
+  type: 'test'
+  ...
+# Subtest: pedestrians follow sidewalk loops and their facing matches displacement
+ok 9 - pedestrians follow sidewalk loops and their facing matches displacement
+  ---
+  duration_ms: 32.687092
+  type: 'test'
+  ...
+# Subtest: all mission targets are accessible and starting vehicles fit road
+ok 10 - all mission targets are accessible and starting vehicles fit road
+  ---
+  duration_ms: 4.013057
+  type: 'test'
+  ...
+# Subtest: delivery cannot be skipped and motorcycle objective requires exact vehicle
+ok 11 - delivery cannot be skipped and motorcycle objective requires exact vehicle
+  ---
+  duration_ms: 0.820077
+  type: 'test'
+  ...
+# Subtest: a car driven from a street cannot enter an actual adjacent building
+ok 12 - a car driven from a street cannot enter an actual adjacent building
+  ---
+  duration_ms: 1.327964
+  type: 'test'
+  ...
+# Subtest: road centers and lanes remain continuously drivable without static invisible obstacles
+ok 13 - road centers and lanes remain continuously drivable without static invisible obstacles
+  ---
+  duration_ms: 26.402468
+  type: 'test'
+  ...
+# Subtest: tree plots use complete canopy tiles rather than sidewalk cutoffs
+ok 14 - tree plots use complete canopy tiles rather than sidewalk cutoffs
+  ---
+  duration_ms: 1.297237
+  type: 'test'
+  ...
+# Subtest: classic offline bundle boots without fetch, starts game, renders and switches characters in DOM shim
+ok 15 - classic offline bundle boots without fetch, starts game, renders and switches characters in DOM shim
+  ---
+  duration_ms: 135.963187
+  type: 'test'
+  ...
+# Maximum traffic stall: 15.2 seconds
+# Subtest: 600 seconds of closed road traffic: valid geometry and no persistent queue in deterministic baseline
+ok 16 - 600 seconds of closed road traffic: valid geometry and no persistent queue in deterministic baseline
+  ---
+  duration_ms: 1652.749052
+  type: 'test'
+  ...
+# Subtest: opposing signal phases cannot both be green or yellow
+ok 17 - opposing signal phases cannot both be green or yellow
+  ---
+  duration_ms: 3.834111
+  type: 'test'
+  ...
+# Subtest: traffic stops for a pedestrian in its lane
+ok 18 - traffic stops for a pedestrian in its lane
+  ---
+  duration_ms: 1.191109
+  type: 'test'
+  ...
+# Subtest: interior walls and furniture block player movement
+ok 19 - interior walls and furniture block player movement
+  ---
+  duration_ms: 0.880741
+  type: 'test'
+  ...
+# Subtest: all remaster aliases resolve, 24 facial expressions and 12 story scenes
+ok 20 - all remaster aliases resolve, 24 facial expressions and 12 story scenes
+  ---
+  duration_ms: 1.876345
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 20
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1831.331277

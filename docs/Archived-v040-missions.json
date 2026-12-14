@@ -1,0 +1,480 @@
+{
+  "intro": [
+    {
+      "image": "story-01",
+      "person": "jacob",
+      "emotion": "determined",
+      "pt": "Eu acreditava que servir era fazer o certo.",
+      "en": "I believed that serving meant doing the right thing."
+    },
+    {
+      "image": "story-02",
+      "person": "jacob",
+      "emotion": "sad",
+      "pt": "Denunciei a corrupção. Perdi a carreira.",
+      "en": "I reported corruption. I lost my career."
+    },
+    {
+      "image": "story-03",
+      "person": "luna",
+      "emotion": "angry",
+      "pt": "Não podia abandonar aquele paciente.",
+      "en": "I could not abandon that patient."
+    },
+    {
+      "image": "story-04",
+      "person": "luna",
+      "emotion": "sad",
+      "pt": "Tiraram minha licença.",
+      "en": "They took away my license."
+    },
+    {
+      "image": "story-05",
+      "person": "jacob",
+      "emotion": "worried",
+      "pt": "As contas não esperam. Precisamos encontrar uma saída.",
+      "en": "The bills will not wait. We need a way out."
+    },
+    {
+      "image": "story-06",
+      "person": "vincent",
+      "emotion": "smiling",
+      "pt": "Velhos amigos. Tenho algo para vocês.",
+      "en": "Old friends. I have something for you."
+    }
+  ],
+  "missions": [
+    {
+      "id": 1,
+      "title": "An Old Friend",
+      "side": false,
+      "reward": 350,
+      "steps": [
+        {
+          "place": "apartment",
+          "type": "interact",
+          "pt": "Converse com Vincent",
+          "en": "Talk to Vincent"
+        },
+        {
+          "place": "union",
+          "type": "interact",
+          "pt": "Encontre o contato da Black Union",
+          "en": "Meet the Black Union contact"
+        }
+      ],
+      "scenes": [
+        {
+          "image": "story-06",
+          "person": "vincent",
+          "emotion": "smiling",
+          "pt": "Jacob, tenho uma oportunidade. Pode ser a nossa saída.",
+          "en": "Jacob, I have an opportunity. It could be our way out."
+        },
+        {
+          "image": "story-07",
+          "person": "luna",
+          "emotion": "suspicious",
+          "pt": "Nada é de graça. Quero saber com quem estamos lidando.",
+          "en": "Nothing is free. I want to know who we are dealing with."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Easy Money",
+      "side": false,
+      "reward": 420,
+      "steps": [
+        {
+          "place": "downtown",
+          "type": "collect",
+          "pt": "Recolha o pacote no centro comercial [F]",
+          "en": "Collect the package downtown [F]",
+          "item": "mission-package"
+        },
+        {
+          "place": "south",
+          "type": "drive",
+          "pt": "Transporte o pacote de veículo até Southside",
+          "en": "Transport the package by vehicle to Southside"
+        },
+        {
+          "place": "south",
+          "type": "deliver",
+          "pt": "Entregue o pacote em Southside [F]",
+          "en": "Deliver the package in Southside [F]",
+          "item": "mission-package"
+        }
+      ],
+      "scenes": []
+    },
+    {
+      "id": 3,
+      "title": "Two Wheels",
+      "side": false,
+      "reward": 600,
+      "steps": [
+        {
+          "place": "garage",
+          "type": "vehicle",
+          "pt": "Vá à garagem e entre na moto azul [E]",
+          "en": "Find the blue motorcycle at the garage [E]",
+          "vehicle": "mission-bike"
+        },
+        {
+          "place": "coast",
+          "type": "drive",
+          "pt": "Conduza a moto até Ocean Drive",
+          "en": "Ride the motorcycle to Ocean Drive",
+          "vehicle": "mission-bike"
+        }
+      ],
+      "scenes": []
+    },
+    {
+      "id": 4,
+      "title": "Special Delivery",
+      "side": false,
+      "reward": 750,
+      "steps": [
+        {
+          "place": "harbor",
+          "type": "combat",
+          "pt": "Derrote os rivais no porto",
+          "en": "Defeat the harbor rivals",
+          "count": 3
+        },
+        {
+          "place": "harbor",
+          "type": "collect",
+          "pt": "Recolha as evidências da entrega no porto [F]",
+          "en": "Collect evidence of the harbor delivery [F]",
+          "item": "evidence"
+        },
+        {
+          "place": "union",
+          "type": "deliver",
+          "pt": "Entregue as evidências ao contato [F]",
+          "en": "Deliver the evidence to the contact [F]",
+          "item": "evidence"
+        }
+      ],
+      "scenes": [
+        {
+          "image": "story-08",
+          "person": "jacob",
+          "emotion": "worried",
+          "pt": "Esta entrega não parece um trabalho comum.",
+          "en": "This delivery does not look like ordinary work."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Debt Collector",
+      "side": false,
+      "reward": 850,
+      "steps": [
+        {
+          "place": "south",
+          "type": "interact",
+          "pt": "Fale com o comerciante",
+          "en": "Speak with the merchant"
+        },
+        {
+          "place": "south",
+          "type": "combat",
+          "pt": "Proteja o comerciante dos rivais",
+          "en": "Protect the merchant from rivals",
+          "count": 2
+        },
+        {
+          "place": "downtown",
+          "type": "interact",
+          "pt": "Leve a resposta ao contato",
+          "en": "Bring the reply to the contact"
+        }
+      ],
+      "scenes": []
+    },
+    {
+      "id": 6,
+      "title": "Burn the Evidence",
+      "side": false,
+      "reward": 900,
+      "steps": [
+        {
+          "place": "union",
+          "type": "interact",
+          "pt": "Receba as ordens",
+          "en": "Receive the orders"
+        },
+        {
+          "place": "harbor",
+          "type": "combat",
+          "pt": "Enfrente os guardas rivais",
+          "en": "Defeat the rival guards",
+          "count": 3
+        },
+        {
+          "place": "harbor",
+          "type": "collect",
+          "pt": "Recupere os documentos no porto [F]",
+          "en": "Recover the documents at the harbor [F]",
+          "item": "documents"
+        }
+      ],
+      "scenes": []
+    },
+    {
+      "id": 7,
+      "title": "Old Wounds",
+      "side": false,
+      "reward": 1000,
+      "steps": [
+        {
+          "place": "hospital",
+          "type": "interact",
+          "pt": "Volte ao hospital como Luna",
+          "en": "Return to the hospital as Luna",
+          "actor": "luna"
+        },
+        {
+          "place": "coast",
+          "type": "interact",
+          "pt": "Identifique o médico",
+          "en": "Identify the doctor"
+        }
+      ],
+      "scenes": [
+        {
+          "image": "story-09",
+          "person": "luna",
+          "emotion": "surprised",
+          "pt": "Eu conheço esse médico. Ele estava lá quando perdi minha licença.",
+          "en": "I know that doctor. He was there when I lost my license."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Ghosts of the Past",
+      "side": false,
+      "reward": 1200,
+      "steps": [
+        {
+          "place": "archives",
+          "type": "combat",
+          "pt": "Enfrente os rivais perto do arquivo",
+          "en": "Defeat the rivals near the archive",
+          "count": 2
+        },
+        {
+          "place": "archives",
+          "type": "collect",
+          "pt": "Recolha os arquivos antigos [F]",
+          "en": "Collect the old files [F]",
+          "item": "documents"
+        },
+        {
+          "place": "apartment",
+          "type": "deliver",
+          "pt": "Examine os documentos no apartamento [F]",
+          "en": "Examine the documents at the apartment [F]",
+          "item": "documents"
+        }
+      ],
+      "scenes": [
+        {
+          "image": "story-10",
+          "person": "jacob",
+          "emotion": "determined",
+          "pt": "Esses documentos ligam tudo ao meu passado.",
+          "en": "These documents connect everything to my past."
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "The Last Favor",
+      "side": false,
+      "reward": 1400,
+      "steps": [
+        {
+          "place": "union",
+          "type": "interact",
+          "pt": "Encontre Vincent",
+          "en": "Meet Vincent"
+        },
+        {
+          "place": "bank",
+          "type": "drive",
+          "pt": "Entre em um veículo [E] e siga para o banco",
+          "en": "Enter a vehicle [E] and drive to the bank"
+        }
+      ],
+      "scenes": []
+    },
+    {
+      "id": 10,
+      "title": "The Price of Loyalty",
+      "side": false,
+      "reward": 2000,
+      "steps": [
+        {
+          "place": "bank",
+          "type": "combat",
+          "pt": "Derrote os rivais do banco",
+          "en": "Defeat the bank rivals",
+          "count": 4
+        },
+        {
+          "place": "bank",
+          "type": "collect",
+          "pt": "Recupere o dossiê no banco [F]",
+          "en": "Recover the bank dossier [F]",
+          "item": "evidence"
+        },
+        {
+          "place": "bank",
+          "type": "escape",
+          "pt": "Saia da área de busca policial",
+          "en": "Leave the police search area"
+        },
+        {
+          "place": "apartment",
+          "type": "deliver",
+          "pt": "Examine a fotografia no apartamento [F]",
+          "en": "Examine the photograph at the apartment [F]",
+          "item": "evidence"
+        }
+      ],
+      "scenes": [
+        {
+          "image": "story-11",
+          "person": "luna",
+          "emotion": "determined",
+          "pt": "Nós chegamos até aqui juntos.",
+          "en": "We made it this far together."
+        },
+        {
+          "image": "story-12",
+          "person": "jacob",
+          "emotion": "surprised",
+          "pt": "Vincent... o que você fez?",
+          "en": "Vincent... what have you done?"
+        },
+        {
+          "image": "transition-ending",
+          "person": "luna",
+          "emotion": "worried",
+          "pt": "O preço da lealdade ainda não foi pago.",
+          "en": "The price of loyalty has yet to be paid."
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Street Kings",
+      "side": true,
+      "reward": 450,
+      "steps": [
+        {
+          "place": "garage",
+          "type": "interact",
+          "pt": "Inicie o desafio de direção",
+          "en": "Start the driving challenge"
+        },
+        {
+          "place": "park",
+          "type": "drive",
+          "pt": "Passe pelo ponto da praça",
+          "en": "Reach the park checkpoint"
+        },
+        {
+          "place": "coast",
+          "type": "drive",
+          "pt": "Cruze a linha de chegada",
+          "en": "Cross the finish point"
+        }
+      ],
+      "scenes": []
+    },
+    {
+      "id": 12,
+      "title": "A Nurse's Promise",
+      "side": true,
+      "reward": 500,
+      "steps": [
+        {
+          "place": "hospital",
+          "type": "collect",
+          "pt": "Luna: recolha os suprimentos médicos [F]",
+          "en": "Luna: collect the medical supplies [F]",
+          "item": "mission-package",
+          "actor": "luna"
+        },
+        {
+          "place": "south",
+          "type": "deliver",
+          "pt": "Entregue os suprimentos em Southside [F]",
+          "en": "Deliver supplies in Southside [F]",
+          "item": "mission-package"
+        }
+      ],
+      "scenes": []
+    },
+    {
+      "id": 13,
+      "title": "Forgotten Brother",
+      "side": true,
+      "reward": 500,
+      "steps": [
+        {
+          "place": "park",
+          "type": "interact",
+          "pt": "Converse com o informante",
+          "en": "Talk to the informant"
+        },
+        {
+          "place": "archives",
+          "type": "collect",
+          "pt": "Recupere o registro [F]",
+          "en": "Recover the record [F]",
+          "item": "documents"
+        }
+      ],
+      "scenes": []
+    },
+    {
+      "id": 14,
+      "title": "Night Shift",
+      "side": true,
+      "reward": 650,
+      "steps": [
+        {
+          "place": "harbor",
+          "type": "collect",
+          "pt": "Recolha a carga no porto [F]",
+          "en": "Collect the cargo at the harbor [F]",
+          "item": "mission-package"
+        },
+        {
+          "place": "coast",
+          "type": "drive",
+          "pt": "Leve a carga ao destino",
+          "en": "Take the cargo to its destination"
+        },
+        {
+          "place": "harbor",
+          "type": "deliver",
+          "pt": "Retorne ao porto e confirme a entrega [F]",
+          "en": "Return to the harbor and confirm delivery [F]",
+          "item": "mission-package"
+        }
+      ],
+      "scenes": []
+    }
+  ]
+}

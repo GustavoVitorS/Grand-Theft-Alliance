@@ -1,0 +1,941 @@
+# GRAND THEFT ALLIANCE — CHAPTER I: THE PRICE OF LOYALTY
+## PROMPT DE DESENVOLVIMENTO — v0.4.1 PUBLIC DEMO
+**Desenvolvedora: Vigu Studio**
+
+## 01. Contexto e responsabilidade
+
+Atue como um Game Director sênior, Game Developer sênior, especialista em Canvas 2D, arquitetura de software, inteligência artificial para NPCs, animação de spritesheets, otimização de jogos web e Quality Assurance (QA).
+
+Você está assumindo a continuidade de um projeto existente.
+
+- Nome: Grand Theft Alliance — Chapter I: The Price of Loyalty.
+- Versão atual: v0.4.0.
+- Versão de destino: v0.4.1 Public Demo.
+- Desenvolvedora: Vigu Studio.
+- Cidade fictícia: Blackwater Bay.
+- Protagonistas jogáveis: Jacob Carter e Luna Park.
+- Plataforma: navegador desktop.
+- Distribuição: GitHub Pages.
+- Idiomas: português brasileiro e inglês.
+- Tecnologias: HTML5, CSS3, JavaScript puro e Canvas 2D.
+- Arquitetura: MVC adaptada para jogos, Clean Code e sistemas modulares.
+
+Não reinicie o desenvolvimento do zero. Utilize obrigatoriamente a versão v0.4.0 anexada como base.
+
+O objetivo desta atualização não é aumentar o tamanho ou a complexidade do jogo, mas corrigir os problemas existentes e entregar uma demo pública estável, funcional, visualmente consistente e divertida.
+
+Priorize funcionalidade, estabilidade, desempenho e acabamento.
+
+## 02. Arquivos fornecidos
+
+Serão anexados:
+
+1. Arquivo ZIP completo da versão v0.4.0.
+2. Arquivo ZIP contendo os sete novos assets do Lote 18.
+3. Este prompt mestre de atualização.
+
+Antes de modificar o código:
+
+- Extraia e analise integralmente os arquivos.
+- Identifique a arquitetura existente.
+- Examine os sistemas de combate, movimentação, veículos, NPCs, missões, renderização, animações, interiores, inventário, salvamento e interface.
+- Execute os testes existentes para estabelecer uma referência inicial.
+- Preserve uma cópia da versão original.
+- Identifique as causas dos bugs antes de aplicar correções.
+- Não presuma que um sistema funciona apenas porque não apresenta erros no console.
+
+## 03. Integração e validação dos novos assets
+
+Organize os novos arquivos em `assets/images/lot-18/`.
+
+| ID | Arquivo | Colunas | Linhas | Célula | Dimensão-alvo |
+|---|---|---:|---:|---|---|
+| L18-A01 | jacob-rifle-aim.png | 4 | 8 | 96×96 | 384×768 |
+| L18-A02 | jacob-rifle-fire.png | 5 | 8 | 96×96 | 480×768 |
+| L18-A03 | luna-rifle-aim.png | 4 | 8 | 96×96 | 384×768 |
+| L18-A04 | luna-rifle-fire.png | 5 | 8 | 96×96 | 480×768 |
+| L18-A05 | jacob-sofa-sit-body-only.png | 6 | 8 | 96×96 | 576×768 |
+| L18-A06 | luna-sofa-sit-body-only.png | 6 | 8 | 96×96 | 576×768 |
+| L18-A07 | npc-motorcycle-rider.png | 4 | 8 | 128×128 | 512×1024 |
+
+Ordem esperada das direções:
+
+S, SO, O, NO, N, NE, E, SE.
+
+Total esperado: sete spritesheets, contendo 272 células de animação.
+
+A resolução original das imagens geradas pode ser diferente das dimensões solicitadas. Portanto, não faça apenas um redimensionamento global sem inspecionar individualmente os quadros.
+
+Realize obrigatoriamente:
+
+- Verificação do canal alpha e da transparência real.
+- Remoção de fundos residuais, quando tecnicamente viável.
+- Identificação da posição real de cada sprite.
+- Correção da grade e das margens transparentes.
+- Verificação das oito direções.
+- Correção de orientações invertidas.
+- Padronização da escala dos personagens.
+- Correção das âncoras dos pés e dos assentos.
+- Verificação de quadros cortados, duplicados, vazios ou contaminados por pixels vizinhos.
+- Comparação com os sprites existentes dos lotes 03, 05, 06, 12 e 13.
+- Criação de derivados normalizados para runtime quando necessário.
+- Atualização do manifesto de assets.
+
+Preserve as imagens originais recebidas. Não sobrescreva irreversivelmente os arquivos-fonte.
+
+Caso uma spritesheet esteja incorreta, tente recuperá-la utilizando recorte, reposicionamento, espelhamento adequado e composição com assets existentes.
+
+Não utilize uma folha defeituosa diretamente no jogo apenas para afirmar que ela foi integrada.
+
+Se algum asset não puder ser recuperado, registre a limitação e utilize uma alternativa visual consistente e funcional, sem ocultar o problema.
+
+## 04. Correção completa do sistema de combate
+
+### Problemas observados na v0.4.0
+
+- O rifle não aparece nas mãos de Jacob ou Luna.
+- A pistola permanece em posição de mira sem disparar corretamente.
+- Policiais conseguem disparar, mas o jogador não consegue utilizar as armas normalmente.
+- Os inimigos conseguem bloquear continuamente a reação do jogador.
+- O companheiro não participa adequadamente do combate.
+
+### Implementação obrigatória
+
+Revisar todo o fluxo entre entrada do jogador, equipamento, animação, disparo, dano e atualização da interface.
+
+Implementar estados independentes de:
+
+- Idle.
+- Walk.
+- Run.
+- Punch.
+- Kick.
+- Roll.
+- Pistol Aim.
+- Pistol Fire.
+- Rifle Aim.
+- Rifle Fire.
+- Reload.
+- Hit.
+- Fall.
+- Defeated.
+
+Utilizar as spritesheets existentes da pistola e integrar as quatro novas spritesheets do rifle.
+
+O equipamento selecionado deve determinar corretamente a animação utilizada.
+
+A pistola deve responder a cliques individuais, inclusive cliques rápidos entre atualizações da engine.
+
+O rifle deve permitir disparos contínuos conforme a cadência definida no sistema de combate arcade.
+
+Os disparos devem apresentar:
+
+- Animação correspondente à arma.
+- Efeito visual de disparo.
+- Efeito sonoro, utilizando os assets existentes.
+- Consumo de munição.
+- Dano virtual.
+- Intervalo entre disparos.
+- Recarga funcional.
+- Feedback visual de acerto.
+
+Preservar a distinção entre combate corpo a corpo, pistola e rifle.
+
+Utilizar a mesma lógica fundamental de combate para jogadores, companheiros, policiais e NPCs hostis, respeitando as diferenças de comportamento e equilíbrio.
+
+Evitar que múltiplos ataques inimigos mantenham o jogador permanentemente travado.
+
+Implementar recuperação após dano, intervalos de ataque e breve proteção contra ataques consecutivos excessivos.
+
+O jogador deve conseguir reagir, esquivar, atacar e se afastar dos inimigos.
+
+Não permitir dano através de obstáculos sólidos.
+
+Validar o combate com Jacob e Luna separadamente.
+
+## 05. Inteligência artificial do companheiro
+
+Corrigir completamente o comportamento do personagem não controlado.
+
+O companheiro deverá:
+
+- Acompanhar o jogador.
+- Caminhar quando estiver próximo.
+- Correr quando estiver distante.
+- Parar ao alcançar uma distância adequada.
+- Utilizar idle quando não estiver se deslocando.
+- Desviar de obstáculos.
+- Evitar sobreposição com o protagonista.
+- Entrar e sair de veículos corretamente.
+- Ocupar o assento de passageiro quando disponível.
+- Acompanhar o jogador nos interiores.
+- Reagir à presença de NPCs hostis.
+- Defender o protagonista durante confrontos.
+- Retornar ao comportamento de acompanhamento após o combate.
+
+Utilizar estados independentes para idle, walk, run, follow, combat, passenger e interação.
+
+As animações devem corresponder ao deslocamento real do personagem.
+
+Evitar que o código de acompanhamento sobrescreva continuamente estados de ataque, dano ou interação.
+
+Corrigir a alternância de protagonistas pela tecla T, preservando vida, equipamento, posição e estado individual.
+
+Não permitir troca de personagem que resulte em duplicação, desaparecimento ou ocupação inválida de veículos.
+
+## 06. Correção das motocicletas
+
+### Protagonistas
+
+Revisar os assets existentes de piloto e passageiro de Jacob e Luna.
+
+Corrigir:
+
+- Escala dos personagens.
+- Âncora do assento.
+- Posição das mãos.
+- Posição das pernas.
+- Orientação do corpo.
+- Ordem de renderização.
+- Alinhamento com o veículo.
+- Correspondência entre oito direções dos personagens e as orientações disponíveis nas motocicletas.
+
+O personagem deve parecer efetivamente sentado sobre a moto.
+
+Não deve flutuar, permanecer em pé, desaparecer, atravessar o veículo ou utilizar uma animação incompatível.
+
+Utilizar a animação específica de passageiro, em vez de reutilizar indiscriminadamente a animação de piloto.
+
+### NPCs motociclistas
+
+Integrar `npc-motorcycle-rider.png`.
+
+Motocicletas pertencentes ao tráfego urbano devem possuir um piloto visível enquanto estiverem circulando.
+
+Motocicletas estacionadas podem permanecer vazias.
+
+A engine deve compor o corpo do piloto sobre o veículo existente, sem duplicar a motocicleta.
+
+Validar visualmente os oito sentidos de condução.
+
+## 07. Direção arcade e movimentação
+
+Substituir ou corrigir o sistema de direção atual para tornar a condução intuitiva.
+
+Adotar o seguinte comportamento para carros e motocicletas:
+
+- W: deslocamento para cima.
+- A: deslocamento para esquerda.
+- S: deslocamento para baixo.
+- D: deslocamento para direita.
+- Combinações de teclas: deslocamentos diagonais.
+- Nenhuma tecla pressionada: desaceleração progressiva.
+- Espaço: frenagem.
+
+O veículo deve orientar-se de maneira coerente com a direção do deslocamento.
+
+Implementar aceleração, desaceleração e mudança de direção suaves, sem simulação física excessivamente complexa.
+
+Evitar:
+
+- Veículos andando lateralmente com sprite incorreto.
+- Rotações involuntárias.
+- Deslizamento excessivo.
+- Mudanças bruscas ou inconsistentes de orientação.
+- Movimento diagonal mais rápido que o movimento horizontal.
+- Veículos atravessando prédios.
+- Jogador permanentemente preso em colisões.
+
+Conferir a ordem real das orientações dos atlas de veículos existentes.
+
+Não gerar novos veículos se o problema puder ser resolvido corrigindo os índices, ângulos ou âncoras.
+
+Também revisar a movimentação a pé dos protagonistas, incluindo caminhada, corrida e rolamento.
+
+## 08. Trânsito urbano e recuperação de colisões
+
+Preservar o sistema de trânsito, semáforos e circulação urbana.
+
+Corrigir os NPCs que ficam permanentemente parados após colisões.
+
+Implementar estados de recuperação:
+
+1. Identificar bloqueio.
+2. Parar e verificar o espaço disponível.
+3. Recuar quando houver espaço.
+4. Reorientar o veículo.
+5. Contornar o obstáculo ou realizar retorno quando possível.
+6. Recalcular ou retomar a rota.
+
+A recuperação deve ocorrer também quando o jogador estiver próximo.
+
+Não confundir espera legítima em semáforos com bloqueios decorrentes de colisões.
+
+Evitar que dois veículos tentem ocupar simultaneamente o mesmo espaço.
+
+Implementar uma solução de recuperação de emergência para bloqueios persistentes, preferencialmente fora da área visível do jogador.
+
+Não utilizar teletransporte visível como comportamento normal de trânsito.
+
+Preservar circulação de carros, motocicletas, pedestres e viaturas policiais.
+
+O sistema deve funcionar de forma estável durante períodos prolongados de exploração.
+
+## 09. Apartamento interativo
+
+Corrigir a composição visual do apartamento dos protagonistas.
+
+Preservar os móveis existentes, incluindo sofá, TV, mesa, geladeira, poltrona e equipamento de supino.
+
+Melhorar o enquadramento da câmera dentro do apartamento, reduzindo o excesso de espaço vazio ao redor do cômodo.
+
+Manter o apartamento visualmente consistente com os demais interiores.
+
+### Sofá
+
+Integrar:
+
+- jacob-sofa-sit-body-only.png.
+- luna-sofa-sit-body-only.png.
+
+O sofá deve ser renderizado apenas uma vez.
+
+O personagem deve executar a transição:
+
+Em pé → flexionar → abaixar → sentar → acomodar → repousar.
+
+Ao levantar, utilizar a animação reversa ou uma transição equivalente devidamente validada.
+
+A pose final deve permanecer estável, alinhada ao assento existente.
+
+Não permitir:
+
+- Sofás duplicados.
+- Personagens flutuando.
+- Personagens atravessando o encosto.
+- Animação de caminhada enquanto estiver sentado.
+- Movimento do personagem durante a interação.
+- Sobreposição incorreta com o companheiro.
+
+### Televisão
+
+Preservar a interação com a televisão.
+
+Permitir sentar, assistir e levantar sem alterar indevidamente a posição dos móveis.
+
+O jogador deve poder cancelar a interação e retomar o controle normalmente.
+
+## 10. Minigame de supino
+
+Utilizar as animações existentes:
+
+- bench-press-animation-jacob.png.
+- bench-press-animation-luna.png.
+
+Verificar a composição dos quadros antes da integração.
+
+Caso o equipamento esteja incorporado à spritesheet, ocultar temporariamente o banco estático durante a atividade para evitar duplicação.
+
+O minigame deve ser executado dentro do ambiente do apartamento.
+
+Não substituir a atividade por um simples modal com botão de repetições.
+
+### Fase 1 — Button Mashing
+
+- Iniciar ao interagir com o equipamento.
+- Reproduzir a animação correspondente ao protagonista.
+- Exibir uma barra de força.
+- Solicitar pressionamentos repetidos da tecla Espaço.
+- Aumentar a força a cada pressionamento válido.
+- Reduzir progressivamente a força enquanto não houver entrada.
+- Não aceitar repetição automática do teclado como substituição dos pressionamentos individuais.
+
+### Fase 2 — Quick Time Event
+
+Ao completar a força necessária:
+
+- Exibir uma barra de precisão com indicador móvel.
+- Exibir uma zona de acerto.
+- Solicitar o pressionamento de F no momento correto.
+- Validar o tempo real da entrada.
+- Sincronizar o resultado com a animação de supino.
+
+### Resultado
+
+- Acerto: contabilizar uma repetição.
+- Erro: reduzir a força e permitir nova tentativa.
+- Completar cinco repetições para concluir o treino.
+- Conceder um benefício moderado de resistência ou recuperação, integrado ao sistema existente.
+- Permitir cancelar o minigame sem travar o personagem.
+
+O HUD deve indicar força, repetições, instruções e resultado.
+
+Todo o sistema precisa funcionar tanto com Jacob quanto com Luna.
+
+## 11. Reformulação das missões da Public Demo
+
+Reduzir a campanha jogável para exatamente seis missões principais.
+
+Preservar a história original, os personagens, a identidade narrativa e as cutscenes remasterizadas.
+
+Arquivar as missões anteriores que não fizerem parte da demo. Não excluir permanentemente seu conteúdo.
+
+### Missão 01 — Grand Theft
+
+Objetivo: roubar um carro indicado pela Black Union.
+
+- Apresentar o contexto narrativo.
+- Marcar o veículo no mapa.
+- Permitir localizar e entrar no veículo.
+- Concluir ao assumir o controle do veículo correto.
+- Preservar o veículo para a missão seguinte.
+
+### Missão 02 — The Delivery
+
+Objetivo: entregar o veículo roubado no local indicado.
+
+- Utilizar o mesmo veículo da missão anterior.
+- Exibir o destino no minimapa.
+- Validar a chegada do veículo correto.
+- Entregar a recompensa.
+- Avançar para a terceira missão.
+
+Se o veículo for destruído ou perdido, disponibilizar recuperação por checkpoint ou reinício da missão.
+
+### Missão 03 — Hostile Territory
+
+Objetivo: derrotar um pequeno grupo de rivais.
+
+- Utilizar inicialmente três inimigos, ajustando o equilíbrio conforme os testes.
+- Garantir que o companheiro participe do combate.
+- Permitir utilizar armas e combate corpo a corpo.
+- Evitar ataques excessivamente simultâneos.
+- Exibir a quantidade de inimigos restantes.
+- Concluir quando todos os inimigos previstos forem derrotados.
+
+Não permitir que o protagonista fique permanentemente travado recebendo ataques.
+
+### Missão 04 — The Package
+
+Objetivo: buscar um pacote misterioso.
+
+- Marcar o local de coleta.
+- Utilizar o asset de pacote existente.
+- Permitir coletar o pacote utilizando F.
+- Registrar o item no estado da campanha.
+- Concluir após a coleta.
+
+O pacote precisa permanecer disponível na missão seguinte.
+
+### Missão 05 — Last Delivery
+
+Objetivo: entregar o pacote no local indicado.
+
+- Utilizar o item coletado na missão anterior.
+- Validar a presença do pacote.
+- Permitir realizar a entrega.
+- Remover o item somente após a entrega.
+- Conceder a recompensa.
+- Avançar para a missão final.
+
+### Missão 06 — The Price of Loyalty
+
+Objetivo: participar da missão final no banco fictício e sobreviver a uma emboscada.
+
+- Apresentar a preparação narrativa utilizando os recursos existentes.
+- Conduzir o jogador ao banco.
+- Iniciar o evento fictício de assalto como parte da narrativa arcade.
+- Revelar que a situação é uma emboscada.
+- Criar um confronto equilibrado.
+- Permitir a participação de Jacob e Luna.
+- Disponibilizar uma rota de fuga.
+- Validar a chegada ao ponto de segurança.
+- Reproduzir as cutscenes relacionadas à descoberta e à possível traição de Vincent.
+- Encerrar a história da demo com um gancho para continuação.
+
+Exibir:
+
+TO BE CONTINUED...
+
+Grand Theft Alliance — Chapter I: The Price of Loyalty
+
+Vigu Studio
+
+Public Demo Completed
+
+Após os créditos, permitir retornar ao menu ou continuar explorando Blackwater Bay.
+
+Não iniciar uma sétima missão.
+
+## 12. Sistema de missões e checkpoints
+
+Revisar integralmente a máquina de estados das missões.
+
+Garantir:
+
+- Progressão correta da missão 1 até a missão 6.
+- Objetivos atualizados no HUD.
+- Marcadores corretos no mapa.
+- Recompensas concedidas apenas uma vez.
+- Preservação de itens e veículos necessários entre missões.
+- Ausência de inimigos residuais de missões concluídas.
+- Recuperação após derrota.
+- Reinício funcional de missões.
+- Checkpoints consistentes.
+- Ausência de bloqueios permanentes na progressão.
+- Funcionamento após salvar, atualizar a página e carregar o jogo.
+
+Caso um objetivo não possa ser concluído, o jogador deve possuir uma forma clara de recuperar ou reiniciar a missão.
+
+Revisar a compatibilidade com salvamentos da v0.4.0.
+
+Como a campanha foi reduzida, implementar migração segura ou oferecer o início de uma nova campanha com confirmação, sem apagar silenciosamente o progresso anterior.
+
+## 13. Polícia e nível de procurado
+
+Preservar o sistema policial existente.
+
+Corrigir possíveis inconsistências relacionadas às alterações de combate e veículos.
+
+Garantir que:
+
+- Policiais respondam aos eventos previstos pela engine.
+- O nível de procurado seja atualizado corretamente.
+- Policiais possam perseguir o jogador.
+- Disparos virtuais e dano funcionem.
+- A zona de busca seja exibida corretamente.
+- O jogador consiga escapar conforme as regras do jogo.
+- O sistema de procurado não impeça indevidamente o avanço das missões.
+- NPCs policiais não permaneçam travados indefinidamente.
+- A derrota e recuperação por checkpoint funcionem.
+
+Manter o comportamento arcade, sem adicionar complexidade desnecessária.
+
+## 14. Placas de limite do mapa
+
+Utilizar os assets existentes:
+
+- dead-end-warning-01.png.
+- dead-end-warning-02.png.
+- dead-end-warning-03.png.
+- dead-end-warning-04.png.
+
+Corrigir o posicionamento das placas que aparecem parcialmente cortadas nas extremidades da cidade.
+
+Garantir que:
+
+- As placas estejam completamente dentro da área válida do mapa.
+- O texto seja legível.
+- A orientação seja coerente.
+- Barreiras e colisões estejam alinhadas.
+- As placas não fiquem escondidas atrás de prédios ou HUD.
+- Todos os limites relevantes do mapa apresentem uma indicação adequada.
+
+Não criar novas imagens para resolver um problema de posicionamento.
+
+## 15. Interface e experiência do jogador
+
+Preservar a identidade visual atual do jogo.
+
+Manter e revisar:
+
+- Menu principal.
+- Novo jogo.
+- Continuar.
+- Configurações.
+- HUD.
+- Vida e resistência.
+- Retratos dos protagonistas.
+- Inventário.
+- Equipamentos e munição.
+- Minimap.
+- Mapa completo.
+- Missão atual.
+- Indicadores de interação.
+- Velocidade, combustível e vida dos veículos.
+- Nível de procurado.
+- Diálogos e cutscenes.
+- Tela de derrota.
+- Tela de conclusão da demo.
+
+Atualizar a identificação da versão para:
+
+v0.4.1 — Public Demo
+
+Preservar os idiomas PT-BR e EN-US.
+
+Garantir que novos textos, objetivos, controles e mensagens estejam disponíveis nos dois idiomas.
+
+Não realizar um redesign geral do layout.
+
+## 16. Desempenho e otimização
+
+O jogo precisa continuar leve e funcional em navegadores desktop.
+
+Priorizar compatibilidade com Brave, Chrome, Chromium e Firefox.
+
+Preservar a tecnologia Canvas 2D.
+
+Aplicar quando necessário:
+
+- requestAnimationFrame.
+- Controle consistente de delta time.
+- Culling de entidades fora da câmera.
+- Cache de imagens.
+- Pré-processamento de spritesheets.
+- Reutilização de objetos.
+- Redução de cálculos desnecessários.
+- Limitação de partículas.
+- Atualizações eficientes de inteligência artificial.
+- Controle de quantidade de NPCs ativos.
+- Carregamento eficiente dos assets.
+
+Evitar:
+
+- Loops infinitos.
+- Vazamentos de memória.
+- Acúmulo de event listeners.
+- Timers duplicados.
+- Criação excessiva de objetos por frame.
+- Carregamento repetitivo de imagens.
+- Bibliotecas externas pesadas.
+- Dependências desnecessárias.
+- Renderização de entidades invisíveis.
+
+Utilizar como referência de hardware:
+
+AMD Ryzen 5 3600, 32 GB de RAM, AMD Radeon RX 580 8 GB e Debian 13.
+
+Buscar uma experiência próxima de 60 FPS no preset Medium, incluindo resolução ultrawide de 2560×1080, sem comprometer a qualidade visual.
+
+Não afirmar que essa meta foi atingida nesse hardware sem medição real.
+
+## 17. Compatibilidade obrigatória com GitHub Pages
+
+A build final deve funcionar como um site estático.
+
+Não exigir:
+
+- PHP.
+- Node.js em produção.
+- Banco de dados.
+- Docker.
+- Servidor de aplicação.
+- APIs privadas.
+- Frameworks ou engines externas.
+- Instalação de dependências pelo jogador.
+
+Node.js e outras ferramentas podem ser utilizados apenas no ambiente de desenvolvimento e testes, se necessário.
+
+Garantir:
+
+- index.html na raiz da publicação.
+- Caminhos relativos para CSS, JavaScript, imagens, JSON e áudio.
+- Compatibilidade com publicação em subdiretório de repositório.
+- Compatibilidade com sistemas de arquivos case-sensitive.
+- Ausência de referências a localhost no código de produção.
+- Ausência de caminhos absolutos dependentes da máquina de desenvolvimento.
+- Ausência de arquivos essenciais externos ao pacote.
+- Salvamento funcional por armazenamento local do navegador.
+- Carregamento correto após atualizar a página.
+- Ausência de dependência de rotas de servidor.
+- Arquivo .nojekyll quando necessário.
+
+Caso exista service worker, revisar seu cache, escopo, atualização de versão e compatibilidade com o endereço do GitHub Pages.
+
+Impedir que caches antigos carreguem arquivos incompatíveis da v0.4.0.
+
+Preparar a estrutura para publicação pelo GitHub Pages utilizando a branch principal.
+
+Não publicar ou alterar o repositório remoto sem autorização explícita do proprietário.
+
+## 18. Arquitetura e qualidade do código
+
+Preservar a arquitetura MVC existente.
+
+Organizar as alterações em módulos independentes, respeitando a responsabilidade de cada sistema.
+
+Separar adequadamente:
+
+- Modelo e estado do jogo.
+- Controladores.
+- Renderização.
+- Entrada de teclado e mouse.
+- Sistema de animações.
+- Sistema de combate.
+- Sistema de veículos.
+- Inteligência artificial.
+- Sistema de missões.
+- Sistema de interiores.
+- Minigames.
+- Interface.
+- Salvamento.
+- Gerenciamento de assets.
+
+Evitar funções gigantescas, código duplicado, dependências circulares e valores arbitrários espalhados pelo código.
+
+Utilizar nomes claros, espaçamento consistente e comentários técnicos quando necessários.
+
+Preservar funcionalidades anteriores que não precisem ser alteradas.
+
+Não remover funcionalidades silenciosamente para fazer os testes passarem.
+
+## 19. Testes obrigatórios de regressão
+
+Os testes anteriores da v0.4.0 passaram mesmo com bugs graves no gameplay.
+
+Portanto, criar novos testes que reproduzam especificamente os problemas relatados pelo jogador.
+
+Testar:
+
+### Combate
+
+- Equipar pistola e rifle com Jacob.
+- Equipar pistola e rifle com Luna.
+- Disparar utilizando cliques rápidos.
+- Realizar disparos contínuos.
+- Consumir munição.
+- Recarregar.
+- Aplicar dano virtual aos inimigos.
+- Receber dano.
+- Recuperar o controle após ataques.
+- Lutar acompanhado pelo segundo protagonista.
+
+### Animações
+
+- Validar todos os novos spritesheets.
+- Verificar todas as direções.
+- Verificar âncoras.
+- Verificar transições entre estados.
+- Verificar se os sprites permanecem dentro das células.
+- Confirmar ausência de fundos residuais.
+- Confirmar que não existem quadros incorretos sendo exibidos.
+
+### Veículos
+
+- Dirigir carros utilizando WASD.
+- Dirigir motocicletas utilizando WASD.
+- Testar as direções diagonais.
+- Frear.
+- Entrar e sair de veículos.
+- Pilotar com Jacob.
+- Pilotar com Luna.
+- Transportar o companheiro.
+- Renderizar NPCs motociclistas.
+- Recuperar veículos envolvidos em colisões.
+- Respeitar semáforos e obstáculos.
+
+### Apartamento
+
+- Entrar e sair.
+- Sentar e levantar com Jacob.
+- Sentar e levantar com Luna.
+- Confirmar que não existe sofá duplicado.
+- Assistir televisão.
+- Iniciar supino com ambos os protagonistas.
+- Executar Button Mashing.
+- Executar Quick Time Event.
+- Testar acerto e erro.
+- Completar cinco repetições.
+- Cancelar a atividade e recuperar o controle.
+
+### Missões
+
+- Iniciar uma nova campanha.
+- Concluir a missão 1.
+- Concluir a missão 2.
+- Concluir a missão 3.
+- Concluir a missão 4.
+- Concluir a missão 5.
+- Concluir a missão 6.
+- Assistir ao encerramento.
+- Retornar ao menu ou à exploração.
+- Testar derrota e checkpoint.
+- Testar perda do veículo da missão.
+- Testar persistência do pacote entre missões.
+- Salvar e continuar a campanha.
+- Atualizar a página durante a campanha e recuperar o progresso.
+
+### Companheiro
+
+- Caminhar.
+- Correr.
+- Parar.
+- Contornar obstáculos.
+- Acompanhar o jogador em interiores.
+- Entrar em veículos.
+- Atuar como passageiro.
+- Participar de combate.
+- Retornar ao estado idle.
+- Alternar protagonistas pela tecla T.
+
+### Publicação
+
+- Carregar o jogo na raiz de um servidor estático.
+- Carregar o jogo em um subdiretório que simule o GitHub Pages.
+- Confirmar ausência de assets com erro 404.
+- Confirmar ausência de erros JavaScript críticos.
+- Testar menu, gameplay, salvamento e recarregamento da página.
+
+## 20. Testes visuais e testes em navegador real
+
+Não considerar a aprovação de testes unitários como prova de que o gameplay está funcionando visualmente.
+
+Executar testes em navegador real ou ambiente de automação de navegador, quando disponível.
+
+Simular entradas reais de teclado e mouse.
+
+Capturar screenshots dos seguintes cenários:
+
+1. Jacob utilizando pistola.
+2. Jacob utilizando rifle.
+3. Luna utilizando pistola.
+4. Luna utilizando rifle.
+5. Jacob pilotando uma motocicleta.
+6. Luna pilotando uma motocicleta.
+7. Motocicleta com companheiro passageiro.
+8. NPC pilotando motocicleta.
+9. Jacob sentado no sofá.
+10. Luna sentada no sofá.
+11. Minigame de supino com Button Mashing.
+12. Minigame de supino com Quick Time Event.
+13. Companheiro participando de combate.
+14. Placa de limite de mapa totalmente visível.
+15. Tela de conclusão da sexta missão.
+
+Inspecionar visualmente as capturas, não apenas gerá-las.
+
+Executar uma campanha completa sem utilizar atalhos que pulem objetivos ou forcem a conclusão das missões.
+
+Realizar também uma sessão prolongada de exploração e trânsito, observando travamentos, erros, consumo de recursos e comportamento dos NPCs.
+
+Se o ambiente impedir testes em navegador real, declarar explicitamente quais testes não foram executados.
+
+Não inventar resultados, screenshots, medições de desempenho ou aprovações.
+
+## 21. Documentação obrigatória
+
+Atualizar em inglês:
+
+- README.md.
+- CHANGELOG.md.
+
+O README deverá apresentar:
+
+- Nome completo do jogo.
+- Vigu Studio.
+- Descrição da Public Demo.
+- Tecnologias.
+- Funcionalidades.
+- Controles reais.
+- Instruções de execução local.
+- Instruções de publicação no GitHub Pages.
+- Informações da versão.
+- Screenshots reais quando disponíveis.
+- Limitações conhecidas, se existirem.
+
+Criar ou atualizar:
+
+- docs/Asset-Validation.md.
+- docs/Test-Report.md.
+- docs/Release-Status.md.
+
+O relatório de testes deve identificar os resultados realmente obtidos, classificando cada cenário como aprovado, reprovado ou não executado.
+
+Registrar as correções realizadas, arquivos modificados, decisões técnicas, limitações e eventuais problemas restantes.
+
+## 22. Entrega obrigatória
+
+Entregar o projeto completo em um único arquivo ZIP:
+
+Grand-Theft-Alliance-Chapter-I-v0.4.1-Public-Demo.zip
+
+O pacote deve incluir todos os códigos e assets necessários para execução.
+
+Não entregar somente:
+
+- Um patch.
+- Um overlay.
+- Um script de reconstrução.
+- Arquivos isolados.
+- Trechos de código.
+- Um ZIP dividido em várias partes.
+
+O usuário deve conseguir baixar, extrair, abrir a pasta no VS Code e executar:
+
+python3 -m http.server 8080 --bind 127.0.0.1
+
+Em seguida, acessar:
+
+http://localhost:8080
+
+O jogo deverá possuir index.html diretamente na raiz da pasta destinada à publicação.
+
+Para evitar os problemas anteriores de download:
+
+- Eliminar arquivos temporários e duplicações desnecessárias.
+- Não incluir node_modules, caches ou arquivos de desenvolvimento desnecessários.
+- Otimizar o tamanho do pacote.
+- Preservar a qualidade dos assets utilizados no gameplay.
+- Verificar a integridade do ZIP.
+- Confirmar que o arquivo realmente existe antes de apresentar o link.
+- Reextrair o ZIP final e verificar a estrutura e a execução do pacote distribuído.
+
+Não fornecer um link fictício ou afirmar que o download foi testado no navegador do usuário sem evidência.
+
+Se houver uma limitação real de entrega, informe-a claramente.
+
+## 23. Critérios de aprovação da Public Demo
+
+A atualização será considerada pronta para lançamento somente quando os critérios críticos forem comprovadamente atendidos:
+
+- Seis missões principais funcionais.
+- Jacob e Luna jogáveis.
+- Combate corpo a corpo funcional.
+- Pistola funcional.
+- Rifle funcional.
+- Carros funcionais.
+- Motocicletas funcionais.
+- NPCs motociclistas visíveis.
+- Recuperação de colisões do trânsito.
+- Direção WASD intuitiva.
+- Companheiro funcional.
+- Apartamento interativo.
+- Sofá sem duplicação.
+- Supino com animações.
+- Button Mashing funcional.
+- Quick Time Event funcional.
+- Polícia funcional.
+- Cidade aberta para exploração.
+- Placas de limite legíveis.
+- Salvamento e checkpoints funcionais.
+- Final narrativo com gancho para continuação.
+- Compatibilidade comprovada com hospedagem estática.
+- Ausência de bugs críticos conhecidos.
+- Pacote ZIP completo e íntegro.
+
+Não classificar uma build como pronta para lançamento quando algum critério crítico não tiver sido validado.
+
+## 24. Instrução final
+
+Execute efetivamente o desenvolvimento da atualização utilizando os arquivos anexados.
+
+Não responda apenas com uma análise, planejamento, tutorial ou sugestões de implementação.
+
+Analise, corrija, programe, integre, teste e empacote o projeto.
+
+Não solicite confirmações desnecessárias quando as informações já estiverem disponíveis neste prompt ou nos arquivos anexados.
+
+Não adicione novos recursos fora do escopo definido.
+
+Não aumente a campanha para além das seis missões.
+
+Não reinicie o projeto.
+
+Não sacrifique a estabilidade para adicionar funcionalidades desnecessárias.
+
+Priorize a correção integral dos bugs relatados na v0.4.0.
+
+A finalidade desta atualização é permitir que Grand Theft Alliance — Chapter I: The Price of Loyalty — v0.4.1 Public Demo seja efetivamente jogado, validado e posteriormente publicado no GitHub Pages como o primeiro lançamento público da Vigu Studio.
+
+**Funcionalidade acima de quantidade. Estabilidade acima de complexidade. Qualidade comprovada acima de promessas.**

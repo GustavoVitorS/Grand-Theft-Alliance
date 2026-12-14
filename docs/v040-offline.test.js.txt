@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import fs from 'node:fs';
+
+test('classic offline bundle boots without fetch, starts game, renders and switches characters in DOM shim', async () => {
+ const noop=()=>{};
+ const context2d=new Proxy({}, {get:(obj,key)=>obj[key]??noop});
+ const nodes=new Map();
+ class Element {
+  constructor(){this.style={};this.dataset={};this.classList={toggle:noop,add:noop,remove:noop};this.width=200;this.height=200;this.children=[];}
+  getContext(){return context2d;} addEventListener(){} setAttribute(){} append(...a){this.children.push(...a);} replaceChildren(){this.children=[];}
+ }
+ const document={hidden:false,documentElement:{},getElementById(id){if(!nodes.has(id))nodes.set(id,new Element());return nodes.get(id);},createElement(){return new Element();},addEventListener:noop};
+ const store=new Map();
+ class Img{constructor(){this.complete=true;this.naturalWidth=this.width=768;this.naturalHeight=this.height=768;}decode(){return Promise.resolve();}}
+ const context=vm.createContext({document,Image:Img,AudioContext:class {state="running";resume(){return Promise.resolve();} createOscillator(){return {frequency:{},connect:noop,start:noop,stop:noop};} createGain(){return {gain:{setValueAtTime:noop,exponentialRampToValueAtTime:noop,setTargetAtTime:noop},connect:noop};}},console,innerWidth:1280,innerHeight:720,addEventListener:noop,requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,clearInterval:noop,localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},fetch(){throw new Error('unexpected fetch');}});
+ context.window=context;
+ vm.runInContext(fs.readFileSync(new URL('../src/js/offline.bundle.js',import.meta.url),'utf8'),context);
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.ok(context.game);
+ assert.equal(context.game.ui.screen,'menu');
+ await context.game.start();
+ assert.equal(context.game.ui.screen,'dialogue');
+ context.game.ui.endDialogue();
+ assert.equal(context.game.ui.screen,'play');
+ assert.equal(context.game.player.id,'jacob');
+ context.game.switchPlayer();
+ assert.equal(context.game.player.id,'luna');
+ context.game.update(1/60);
+ context.game.render(1/60);
+ assert.ok(store.has('gta-save-auto'));
+ const g=context.game;const car=g.cars.find(v=>v.id==='starter');g.cars=[car];g.npcs=[];Object.assign(car,{x:128,y:1600,angle:0,velocity:0,occupied:true,traffic:false});g.player.vehicle=car.id;g.player.x=car.x;g.player.y=car.y;
+ g.input.down.add('KeyW');for(let j=0;j<60;j++)g.update(1/60);assert.ok(car.y<1500);assert.equal(car.x,128);assert.equal(car.angle,0,'no uncommanded steering');
+ g.input.down.add('KeyD');g.update(1/60);assert.ok(car.angle>0);g.input.down.delete('KeyD');const angle=car.angle;g.update(1/60);assert.equal(car.angle,angle);
+ g.input.down.delete('KeyW');g.input.down.add('KeyS');for(let j=0;j<100;j++)g.update(1/60);assert.ok(car.velocity<0,'S brakes and reverses');g.input.down.clear();
+
+
+ // Paired driving, switching and exit share a single vehicle.
+ g.syncParty();assert.equal(g.partner.vehicle,car.id);g.switchPlayer();assert.equal(g.car.id,car.id);
+ car.velocity=0;g.enterVehicle();assert.equal(g.player.vehicle,null);assert.equal(g.partner.vehicle,null);
+ // Q effects have different timers and decay for both players.
+ g.player.special=0;g.player.hp=50;g.partner.hp=60;g.special(g.player);assert.ok(g.player.specialActive>0);const cd=g.player.special;g.update(1/60);assert.ok(g.player.special<cd);
+ // Contact with a pedestrian causes actual arcade damage, rather than silent pass-through.
+ const npc={id:'testped',type:'civil-m-1',x:car.x,y:car.y,hp:100};g.npcs=[npc];g.vehicleImpact(car,180);assert.equal(npc.hp,0);assert.ok(g.state.wanted>0);assert.ok(g.state.search.radius>0);
+ // A combat objective cannot be advanced by interaction or simply arriving.
+ g.state.wanted=0;g.state.search=null;g.state.main=4;g.state.mainStep=0;g.npcs=[];Object.assign(g.player,g.missions.target);g.updateEncounter(1/60);assert.ok(g.npcs.filter(n=>n.encounter).length>=3);assert.equal(g.state.mainStep,0);
+ for(const n of g.npcs)n.hp=0;g.updateEncounter(1/60);assert.equal(g.state.mainStep,1);
+ // Search only expires after staying outside the zone for six seconds.
+ g.npcs=[];g.raiseAlert(1);const zone={...g.state.search};g.player.x=Math.max(100,zone.x-zone.radius-200);g.player.y=zone.y;for(let j=0;j<370;j++)g.updatePolice(1/60);assert.equal(g.state.wanted,0);
+});

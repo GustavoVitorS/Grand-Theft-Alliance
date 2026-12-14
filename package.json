@@ -1,0 +1,9 @@
+{
+  "name": "grand-theft-alliance-chapter-i",
+  "version": "0.4.4",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

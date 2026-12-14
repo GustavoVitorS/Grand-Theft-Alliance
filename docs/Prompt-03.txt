@@ -1,0 +1,852 @@
+# PROMPT 03 — DESENVOLVIMENTO DA ENGINE E IMPLEMENTAÇÃO COMPLETA DO JOGO
+
+## 1. Identidade do projeto
+
+Você assumirá o papel de arquiteto de software, engenheiro de jogos 2D, desenvolvedor Fullstack, game designer e especialista em otimização gráfica.
+
+O projeto já possui conceito narrativo, direção artística e produção de assets. Não se trata de iniciar outro projeto, modificar sua identidade ou produzir apenas uma demonstração técnica.
+
+- **Nome:** Grand Theft Alliance — Chapter I: The Price of Loyalty
+- **Abreviação:** GTA
+- **Desenvolvedora:** Vigu Studio
+- **Gênero:** ação, aventura, drama criminal e mundo aberto.
+- **Cidade fictícia:** Blackwater Bay.
+- **Plataforma principal:** navegadores desktop.
+- **Idiomas:** português brasileiro e inglês americano.
+- **Documentação técnica e README:** inglês.
+- **Referência visual:** jogos Gangstar clássicos para Java, com identidade artística original e qualidade gráfica superior.
+
+O objetivo é desenvolver um jogo independente, completo, visualmente detalhado, funcional e expansível, superando as limitações de uma demonstração simples de jogo em HTML.
+
+## 2. Tecnologias obrigatórias
+
+Utilize exclusivamente:
+
+- HTML5.
+- CSS3.
+- JavaScript puro (Vanilla JavaScript).
+- Canvas 2D API.
+- ES Modules.
+- Web Audio API.
+- LocalStorage ou IndexedDB.
+- JSON para configurações e dados do mundo.
+
+Não utilizar:
+
+- React, Angular ou Vue.
+- Phaser, PixiJS ou Three.js.
+- Unity, Unreal Engine ou Godot.
+- Frameworks ou engines externas.
+- Dependências obrigatórias de serviços externos.
+- Bibliotecas gráficas de terceiros.
+
+Python poderá ser utilizado exclusivamente como ferramenta auxiliar de processamento, organização e validação dos assets, sem integrar o runtime do jogo.
+
+O jogo deverá funcionar localmente por meio de um servidor HTTP estático.
+
+## 3. Validação obrigatória dos assets
+
+O arquivo ZIP anexado contém a produção artística do projeto, distribuída em nove lotes.
+
+Estrutura esperada:
+
+| Lote | Conteúdo | Quantidade prevista |
+|---|---|---:|
+| 01 | Identidade visual | 4 |
+| 02 | Personagens oficiais | 6 |
+| 03 | Animações dos protagonistas | 30 |
+| 04 | Cenários e cidade | 24 |
+| 05 | Veículos | 20 |
+| 06 | NPCs | 60 |
+| 07 | Explosões, danos e efeitos | 16 |
+| 08 | Inventário e interface | 40 |
+| 09 | Retratos e cenas cinematográficas | 40 |
+| Total | | 240 |
+
+Antes de implementar a engine:
+
+1. Extraia e catalogue todos os arquivos.
+2. Verifique nomes, extensões, duplicações e arquivos ausentes.
+3. Analise visualmente as spritesheets e os atlas.
+4. Identifique dimensões reais, transparência, quantidade de frames, linhas, colunas e alinhamento.
+5. Identifique inconsistências geradas pelo modelo de imagens.
+6. Corrija dimensões e alinhamentos quando tecnicamente possível.
+7. Preserve os arquivos originais.
+8. Registre problemas que não possam ser corrigidos automaticamente.
+9. Gere um manifesto completo de assets em JSON.
+10. Produza um relatório de validação.
+
+Não presuma que uma spritesheet possui a estrutura correta apenas porque suas dimensões coincidem com as especificações.
+
+Não invente frames inexistentes ou declare como aprovados assets que não foram efetivamente verificados.
+
+Utilize os assets originais como fonte visual prioritária. Não substitua personagens, veículos, construções e objetos por retângulos, círculos ou emojis na versão final quando existir o asset correspondente.
+
+Caso algum arquivo esteja ausente ou inutilizável, utilize uma solução temporária claramente identificada e documente a pendência.
+
+## 4. Arquitetura do software
+
+Implemente uma arquitetura MVC adaptada ao desenvolvimento de jogos, utilizando Clean Code, princípios SOLID quando aplicáveis, composição de entidades e separação de responsabilidades.
+
+Organização sugerida:
+
+```text
+Grand-Theft-Alliance/
+├── index.html
+├── README.md
+├── LICENSE
+├── assets/
+│   ├── images/
+│   │   ├── lot-01/
+│   │   ├── lot-02/
+│   │   ├── lot-03/
+│   │   ├── lot-04/
+│   │   ├── lot-05/
+│   │   ├── lot-06/
+│   │   ├── lot-07/
+│   │   ├── lot-08/
+│   │   └── lot-09/
+│   ├── audio/
+│   └── fonts/
+├── src/
+│   ├── css/
+│   └── js/
+│       ├── app.js
+│       ├── core/
+│       ├── engine/
+│       ├── models/
+│       ├── views/
+│       ├── controllers/
+│       ├── entities/
+│       ├── components/
+│       ├── systems/
+│       ├── world/
+│       ├── missions/
+│       ├── ai/
+│       ├── physics/
+│       ├── rendering/
+│       ├── audio/
+│       ├── ui/
+│       ├── services/
+│       └── utils/
+├── data/
+│   ├── assets/
+│   ├── maps/
+│   ├── characters/
+│   ├── vehicles/
+│   ├── missions/
+│   ├── dialogs/
+│   ├── localization/
+│   └── config/
+├── tools/
+├── tests/
+└── docs/
+```
+
+A estrutura poderá ser aperfeiçoada, desde que sejam preservados MVC, modularidade e organização.
+
+Evite arquivos JavaScript gigantes, variáveis globais desnecessárias, código duplicado e dependências circulares.
+
+Utilize nomes de arquivos, classes, funções e variáveis em inglês.
+
+## 5. Desenvolvimento da engine gráfica
+
+Desenvolva uma engine 2D própria, responsável por:
+
+- Game Loop.
+- Gerenciamento de estados.
+- Gerenciamento de cenas.
+- Carregamento assíncrono de assets.
+- Sistema de câmera.
+- Renderização de sprites.
+- Animações quadro a quadro.
+- Ordenação por profundidade.
+- Tilemaps.
+- Chunks.
+- Colisões.
+- Física arcade.
+- Gerenciamento de entidades.
+- Sistema de partículas.
+- Iluminação dinâmica.
+- Sombras.
+- Áudio.
+- Eventos internos.
+- Sistema de inputs.
+- Gerenciamento de memória.
+- Monitoramento de desempenho.
+
+Utilize `requestAnimationFrame`, atualização física com timestep fixo e renderização desacoplada da lógica.
+
+Implemente ordenação visual pela posição dos pés ou âncora das entidades para permitir que personagens e veículos passem corretamente à frente e atrás de objetos.
+
+Preserve a nitidez da pixel art, evitando borrões durante escalonamento.
+
+## 6. Mundo aberto — Blackwater Bay
+
+Desenvolva uma cidade fictícia explorável, utilizando os atlas gráficos fornecidos.
+
+Especificações:
+
+- Dimensão do mundo: 8192 × 8192 pixels.
+- Tiles: 64 × 64 pixels.
+- Chunks: 512 × 512 pixels.
+- Resolução lógica inicial: 1280 × 720.
+- Suporte a monitores ultrawide.
+- Câmera acompanhando o personagem ativo.
+- Meta de desempenho: 60 FPS.
+
+A cidade deverá possuir seis distritos distintos:
+
+1. **Northwood Heights:** região residencial.
+2. **Downtown:** centro comercial e financeiro.
+3. **Medical District:** hospitais e instalações médicas.
+4. **Southside:** bairros populares e áreas comerciais.
+5. **Iron Harbor:** porto e zona industrial.
+6. **Ocean Drive:** região costeira e de entretenimento.
+
+Implemente ruas conectadas, cruzamentos, avenidas, calçadas, estacionamentos, becos, praças, estabelecimentos, vegetação e áreas costeiras.
+
+Utilize composição modular dos atlas de cenários. As imagens não deverão ser utilizadas simplesmente como fundos estáticos.
+
+Crie interiores acessíveis e conectados ao mapa externo, incluindo apartamento dos protagonistas, hospital, lojas, garagens, instalações portuárias e banco fictício.
+
+O mapa deverá possuir identidade visual, coerência geográfica e locais relacionados à narrativa.
+
+## 7. Personagens oficiais
+
+### Jacob Carter
+
+- 29 anos.
+- Cabelo ruivo.
+- Barba curta.
+- Olhos verdes.
+- Jaqueta verde militar.
+- Camiseta preta.
+- Jeans.
+- Ex-fuzileiro naval que perdeu sua carreira após denunciar atividades criminosas dentro da instituição.
+- Habilidade especial: adrenalina.
+
+### Luna Park
+
+- 27 anos.
+- Mulher adulta asiática.
+- Cabelo preto preso.
+- Jaqueta preta.
+- Camiseta branca.
+- Jeans.
+- Profissional da área médica que perdeu sua licença após defender um paciente.
+- Habilidade especial: primeiros socorros.
+
+### Vincent Moretti
+
+- 30 anos.
+- Homem branco de ascendência italiana.
+- Cabelo castanho escuro.
+- Barba por fazer.
+- Jaqueta preta.
+- Camisa bordô.
+- Personagem central da narrativa e responsável pela aproximação dos protagonistas com a Black Union.
+
+Jacob e Luna serão os protagonistas jogáveis.
+
+Vincent deverá participar da história, missões e diálogos, sem ser transformado automaticamente em terceiro protagonista jogável.
+
+## 8. Alternância de protagonistas
+
+Implemente um sistema de alternância entre Jacob e Luna inspirado conceitualmente na troca de personagens em jogos de mundo aberto.
+
+A tecla **T** deverá permitir a alternância.
+
+Cada protagonista deverá possuir:
+
+- Posição independente.
+- Vida.
+- Resistência.
+- Inventário.
+- Habilidade especial.
+- Estado de animação.
+- Participação narrativa.
+- Progresso individual quando aplicável.
+
+Durante a troca, utilize uma transição visual de câmera.
+
+O personagem inativo deverá permanecer em estado coerente com o mundo e a missão atual.
+
+A troca poderá ser temporariamente bloqueada em momentos narrativos específicos.
+
+## 9. Animações e movimentação
+
+Implemente movimentação em oito direções:
+
+S, SO, O, NO, N, NE, E e SE.
+
+Utilize as spritesheets correspondentes aos estados:
+
+- Idle.
+- Walk.
+- Run.
+- Punch.
+- Kick.
+- Aim.
+- Fire.
+- Reload.
+- Hurt.
+- Death.
+- Dodge.
+- Crouch.
+- Enter vehicle.
+- Exit vehicle.
+- Special.
+
+As spritesheets dos protagonistas foram planejadas com células de referência de 96 × 96 pixels.
+
+Cada animação deverá possuir metadados independentes, incluindo:
+
+- Largura e altura do frame.
+- Quantidade de frames.
+- Ordem das direções.
+- Velocidade da animação.
+- Loop.
+- Âncora.
+- Eventos de animação.
+- Regras de transição entre estados.
+
+Valide as dimensões e direções reais antes de utilizar os valores planejados.
+
+Não utilize a spritesheet inteira como representação do personagem.
+
+## 10. Controles
+
+Utilize o seguinte mapeamento inicial, permitindo personalização:
+
+| Controle | Ação |
+|---|---|
+| W, A, S, D | Movimentação e direção de veículos |
+| Setas | Movimentação alternativa |
+| Shift | Correr |
+| Ctrl | Agachar |
+| Espaço | Esquiva ou freio de mão |
+| Mouse | Direção da mira |
+| Botão esquerdo do mouse | Ataque |
+| Botão direito do mouse | Mirar |
+| R | Recarregar |
+| F | Interagir |
+| E | Entrar ou sair de veículo |
+| Q | Habilidade especial |
+| T | Alternar protagonista |
+| I | Inventário |
+| M | Mapa |
+| Tab | Informações e objetivos |
+| Esc | Pausar |
+
+Adapte as ações de acordo com o contexto do jogador.
+
+## 11. Sistema de veículos
+
+Integre os 20 assets previstos de veículos.
+
+Implemente:
+
+- Entrada e saída.
+- Aceleração.
+- Frenagem.
+- Marcha a ré.
+- Curvas.
+- Inércia.
+- Física arcade.
+- Colisões.
+- Combustível.
+- Integridade.
+- Reparação.
+- Danos visuais.
+- Explosões fictícias.
+- Trânsito autônomo.
+- Estacionamento.
+- Veículos policiais.
+- Veículos de emergência.
+
+Os sprites de veículos foram planejados com 16 orientações, distribuídas em atlas de 4 × 4 células de referência de 192 × 192 pixels.
+
+Valide cada atlas antes de implementar suas orientações.
+
+Utilize os overlays de danos e efeitos correspondentes do Lote 07.
+
+## 12. Inteligência artificial dos NPCs
+
+Integre os NPCs do Lote 06, respeitando seus respectivos sprites de caminhada, repouso e reação.
+
+Implemente comportamentos por máquinas de estados:
+
+- Caminhar pela cidade.
+- Aguardar.
+- Interagir.
+- Reagir a acidentes.
+- Fugir de situações perigosas.
+- Prestar atendimento.
+- Patrulhar.
+- Participar de diálogos.
+- Atender às necessidades das missões.
+
+Implemente navegação por rotas, caminhos válidos, desvios de obstáculos e controle da densidade populacional.
+
+Entidades distantes do jogador deverão utilizar atualizações simplificadas para reduzir processamento.
+
+## 13. Sistema de combate arcade
+
+Desenvolva um sistema de combate exclusivamente fictício e voltado ao gameplay.
+
+Inclua:
+
+- Combate corpo a corpo.
+- Equipamentos fictícios.
+- Munição virtual.
+- Mira.
+- Recarga.
+- Esquiva.
+- Dano.
+- Resistência.
+- Armadura.
+- Recuperação de vida.
+- Animações de reação.
+- Efeitos visuais arcade.
+
+Priorize equilíbrio, resposta dos controles, leitura visual e integração com as animações.
+
+## 14. Sistema policial
+
+Implemente um sistema fictício de procurado baseado em estrelas.
+
+Inclua:
+
+- Níveis progressivos de alerta.
+- Patrulhamento.
+- Reação a eventos do gameplay.
+- Perseguições arcade.
+- Veículos policiais.
+- Busca em regiões do mapa.
+- Redução gradual do nível de alerta.
+- Consequências por derrota ou captura.
+
+Utilize comportamentos abstratos de jogo, sem simular procedimentos operacionais reais.
+
+## 15. Inventário e economia
+
+Utilize os 40 assets do Lote 08 para HUD, inventário, itens e identificação de locais.
+
+Implemente:
+
+- Dinheiro virtual.
+- Compra e venda de itens.
+- Inventário por personagem.
+- Equipamentos fictícios.
+- Medicamentos virtuais.
+- Alimentação e água.
+- Armadura.
+- Combustível.
+- Kits de reparo.
+- Documentos.
+- Evidências.
+- Itens relacionados às missões.
+- Recompensas.
+- Estabelecimentos comerciais.
+
+Todos os itens utilizáveis deverão possuir efeitos reais dentro das regras do jogo, e não apenas aparecer visualmente no inventário.
+
+## 16. Sistema ambiental e efeitos
+
+Implemente:
+
+- Ciclo de dia e noite.
+- Amanhecer e anoitecer.
+- Clima dinâmico.
+- Chuva.
+- Iluminação urbana.
+- Faróis.
+- Reflexos estilizados.
+- Sombras.
+- Fumaça.
+- Poeira.
+- Faíscas.
+- Impactos.
+- Vidros quebrados.
+- Marcas de pneus.
+- Explosões em diferentes intensidades.
+
+Utilize prioritariamente as spritesheets do Lote 07.
+
+Os efeitos deverão possuir ciclo de vida próprio e ser descartados ou reutilizados quando deixarem de ser necessários.
+
+## 17. História principal
+
+Preserve o conceito narrativo previamente estabelecido.
+
+Jacob Carter perde sua carreira militar após denunciar atividades criminosas.
+
+Luna Park perde sua licença profissional após defender um paciente.
+
+O casal enfrenta dificuldades financeiras, contas acumuladas e a impossibilidade de reconstruir suas antigas carreiras.
+
+Vincent Moretti reaparece e apresenta uma oportunidade ligada à organização Black Union.
+
+A necessidade financeira conduz os protagonistas a uma sequência de trabalhos que gradualmente revela conexões com acontecimentos de seus passados.
+
+A história deverá explorar:
+
+- Lealdade.
+- Corrupção.
+- Sobrevivência.
+- Confiança.
+- Consequências das escolhas.
+- Relacionamento entre Jacob e Luna.
+- Verdadeiras intenções de Vincent.
+
+O capítulo deverá culminar na missão do banco fictício e na descoberta de uma fotografia comprometedora de Vincent, estabelecendo uma ligação narrativa com um possível Chapter II.
+
+Não transforme a narrativa em uma sequência genérica de missões desconectadas.
+
+## 18. Missões principais
+
+Implemente as dez missões principais:
+
+1. An Old Friend.
+2. Easy Money.
+3. Two Wheels.
+4. Special Delivery.
+5. Debt Collector.
+6. Burn the Evidence.
+7. Old Wounds.
+8. Ghosts of the Past.
+9. The Last Favor.
+10. The Price of Loyalty.
+
+Cada missão deverá possuir:
+
+- Introdução narrativa.
+- Personagens participantes.
+- Objetivos claros.
+- Marcadores no mapa.
+- Diálogos.
+- Condições de início.
+- Etapas jogáveis.
+- Eventos específicos.
+- Condições de sucesso e falha.
+- Checkpoints.
+- Recompensas.
+- Transição para a missão seguinte.
+
+As missões deverão ser armazenadas em dados estruturados e executadas por um sistema de missões reutilizável.
+
+## 19. Missões secundárias
+
+Implemente quatro missões secundárias:
+
+1. Street Kings.
+2. A Nurse's Promise.
+3. Forgotten Brother.
+4. Night Shift.
+
+As missões secundárias deverão contribuir para o mundo, a economia, o desenvolvimento dos personagens e a exploração da cidade.
+
+Deverão possuir objetivos e recompensas próprios.
+
+## 20. Cinemáticas e diálogos
+
+Utilize os 40 assets previstos do Lote 09:
+
+- 24 retratos emocionais dos personagens.
+- 12 ilustrações narrativas.
+- 4 imagens de transição.
+
+As expressões deverão acompanhar o contexto de cada diálogo:
+
+- Angry.
+- Sad.
+- Worried.
+- Determined.
+- Surprised.
+- Smiling.
+- Suspicious.
+- Exhausted.
+
+Implemente um sistema cinematográfico com:
+
+- Transições suaves.
+- Fade-in e fade-out.
+- Efeito de digitação opcional.
+- Nome do interlocutor.
+- Retrato correspondente à emoção.
+- Legendas.
+- Avanço manual.
+- Possibilidade de pular cenas.
+- Integração com os estados das missões.
+
+Utilize as 12 ilustrações narrativas na ordem prevista pelo catálogo e nos momentos apropriados da história.
+
+As quatro imagens de transição deverão ser utilizadas para deslocamentos narrativos, mudanças de capítulo interno, alterações ambientais ou encerramento.
+
+## 21. Interface e experiência do usuário
+
+Desenvolva uma interface original, cinematográfica e coerente com a identidade visual fornecida.
+
+### Menu principal
+
+- Novo jogo.
+- Continuar.
+- Carregar jogo.
+- Configurações.
+- Controles.
+- Créditos.
+
+Utilize logo, capa, menu e loading do Lote 01.
+
+### HUD durante o gameplay
+
+- Vida.
+- Resistência.
+- Armadura.
+- Dinheiro.
+- Equipamento ativo.
+- Munição virtual.
+- Nível de procurado.
+- Habilidade especial.
+- Minimap.
+- Objetivo atual.
+- Protagonista ativo.
+
+### Outras interfaces
+
+- Inventário.
+- Mapa completo.
+- GPS.
+- Lista de missões.
+- Tela de pausa.
+- Configurações.
+- Notificações.
+- Tela de missão concluída.
+- Tela de derrota.
+- Créditos finais.
+
+Não utilizar emojis como elementos finais de interface quando existirem assets próprios correspondentes.
+
+## 22. Áudio
+
+Implemente um gerenciador de áudio utilizando Web Audio API.
+
+Inclua suporte para:
+
+- Trilha sonora.
+- Sons ambientais.
+- Passos.
+- Veículos.
+- Chuva.
+- Interface.
+- Efeitos arcade.
+- Transições cinematográficas.
+- Eventos das missões.
+
+Na ausência de arquivos de áudio fornecidos, utilize sons procedurais originais quando viável ou documente as pendências.
+
+Não utilize músicas comerciais ou sons protegidos de terceiros sem autorização.
+
+Implemente controles independentes de volume e respeite as restrições de reprodução automática dos navegadores.
+
+## 23. Salvamento e carregamento
+
+Implemente persistência local contendo:
+
+- Progresso narrativo.
+- Missões concluídas.
+- Missões disponíveis.
+- Personagem ativo.
+- Posições dos protagonistas.
+- Inventários.
+- Dinheiro.
+- Vida.
+- Veículos armazenados.
+- Configurações.
+- Estado relevante do mundo.
+
+Implemente salvamento automático, slots manuais, versionamento dos dados e tratamento de arquivos ou estados corrompidos.
+
+## 24. Otimização e desempenho
+
+A engine deverá ser desenvolvida visando desempenho em computadores intermediários, incluindo o ambiente Linux Debian.
+
+Hardware de referência:
+
+- AMD Ryzen 5 3600.
+- 32 GB de RAM.
+- AMD Radeon RX 580 de 8 GB.
+- Monitor ultrawide de 2560 × 1080.
+
+Implemente:
+
+- Frustum culling.
+- Chunk culling.
+- Spatial hashing.
+- Object pooling.
+- Carregamento progressivo.
+- Cache de tiles estáticos.
+- Pré-renderização de regiões.
+- Limites de entidades simultâneas.
+- Atualização simplificada de NPCs distantes.
+- Redução de operações de desenho desnecessárias.
+- Limites para partículas e iluminação.
+- Tratamento adequado de abas inativas.
+- Liberação de recursos.
+
+Disponibilize quatro configurações gráficas:
+
+- Low.
+- Medium.
+- High.
+- Ultra.
+
+Inclua opções de limite de FPS, resolução interna, sombras, partículas, clima, densidade de tráfego e densidade de pedestres.
+
+O objetivo é atingir 60 FPS de maneira estável, sem processamento excessivo quando o jogo estiver pausado.
+
+Não declare resultados de desempenho que não tenham sido medidos.
+
+## 25. Internacionalização
+
+Implemente suporte completo para:
+
+- `pt-BR`.
+- `en-US`.
+
+Textos da interface, diálogos, objetivos, missões e mensagens deverão estar armazenados em arquivos de localização.
+
+Não mantenha textos duplicados diretamente nos módulos JavaScript.
+
+O README e a documentação técnica deverão estar em inglês.
+
+## 26. Ordem de desenvolvimento
+
+Execute a implementação nas seguintes etapas:
+
+1. Auditoria e processamento dos assets.
+2. Criação da estrutura do projeto.
+3. Engine base.
+4. Renderização e animações.
+5. Movimentação e câmera.
+6. Mapa e colisões.
+7. Veículos e trânsito.
+8. NPCs e inteligência artificial.
+9. Combate arcade e sistema policial.
+10. Alternância de personagens.
+11. Inventário e economia.
+12. Interiores e estabelecimentos.
+13. Clima, iluminação e efeitos.
+14. Sistema de missões.
+15. História, diálogos e cinematográficas.
+16. Interface completa.
+17. Áudio.
+18. Salvamento.
+19. Internacionalização.
+20. Otimização.
+21. Testes e correções.
+22. Documentação e empacotamento.
+
+Cada etapa deverá ser integrada à mesma base de código.
+
+Não crie projetos independentes que posteriormente precisem ser reunidos.
+
+## 27. Testes obrigatórios
+
+Valide efetivamente:
+
+- Carregamento dos assets.
+- Ausência de erros críticos no console.
+- Inicialização do jogo.
+- Navegação pelos menus.
+- Movimentação em oito direções.
+- Transições entre animações.
+- Colisões.
+- Entrada e saída de veículos.
+- Condução.
+- Alternância dos protagonistas.
+- Inventário.
+- Combate.
+- Sistema policial.
+- NPCs.
+- Minimap e GPS.
+- Progressão das missões.
+- Checkpoints.
+- Cinemáticas.
+- Salvamento e carregamento.
+- Alteração de idiomas.
+- Configurações gráficas.
+- Redimensionamento da janela.
+- Compatibilidade com Firefox e navegadores Chromium.
+- Desempenho e estabilidade.
+
+Caso o ambiente de execução não permita testes reais de navegador, informe explicitamente essa limitação.
+
+Não declare uma funcionalidade concluída apenas porque existe um arquivo ou uma classe com seu nome.
+
+## 28. Entrega obrigatória
+
+Entregue um arquivo ZIP contendo o projeto desenvolvido, incluindo:
+
+- Código-fonte integral.
+- Assets organizados.
+- Assets processados, quando necessário.
+- Engine própria.
+- Mapas.
+- Personagens.
+- Sistemas de gameplay.
+- Missões implementadas.
+- Menus.
+- Configurações.
+- Documentação.
+- Testes.
+- README.md em inglês.
+- Relatório de validação dos assets.
+- Relatório de testes.
+- Instruções de execução.
+- Lista de pendências reais.
+
+Nome esperado:
+
+`Grand-Theft-Alliance-Chapter-I.zip`
+
+O projeto deverá poder ser extraído e aberto no VS Code em um ambiente Debian.
+
+Execução local esperada:
+
+```bash
+python3 -m http.server 8080
+```
+
+Acesso:
+
+`http://localhost:8080`
+
+Não entregue apenas códigos de exemplo na conversa, uma descrição teórica, um planejamento ou uma estrutura de pastas vazias.
+
+Priorize uma versão realmente executável e jogável.
+
+Caso não seja tecnicamente possível implementar todo o escopo em uma única entrega, produza uma versão funcional incremental, documente exatamente o que foi implementado e preserve a arquitetura necessária para as próximas atualizações.
+
+Não simule a conclusão de funcionalidades inexistentes.
+
+## 29. Critério final de qualidade
+
+Grand Theft Alliance deverá possuir identidade própria e transmitir a experiência de um jogo de mundo aberto completo, e não de um exercício de programação.
+
+Priorize:
+
+- Fidelidade artística.
+- Consistência visual.
+- Jogabilidade.
+- Exploração.
+- Narrativa.
+- Desempenho.
+- Organização do código.
+- Manutenibilidade.
+- Expansibilidade.
+
+Utilize os assets anexados como base visual do desenvolvimento.
+
+Inicie pela análise efetiva do arquivo ZIP e prossiga com a implementação da primeira versão funcional do jogo.
